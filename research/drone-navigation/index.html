@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A final-year research case study on goal and sensor guidance for PPO quadcopter navigation in PyBullet.">
+  <title>Drone Navigation in Wind | Muhammad Momin</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="../../"><img src="../../assets/mark.svg" alt="" width="32" height="32"> Muhammad Momin</a>
+    <nav aria-label="Main navigation"><a href="../../#work">Work</a><a aria-current="page" href="./">Research</a><a href="../../cv/">CV</a></nav>
+  </header>
+  <main id="main" class="shell case-study">
+    <header class="case-hero">
+      <p class="eyebrow">Final-year project · MUET · Group G32</p>
+      <h1>When does sensor guidance help a drone navigate?</h1>
+      <p>We used PyBullet to compare how two PPO training rules shaped a quadcopter’s route in wind. Clearance guidance helped at wall openings. Direct goal guidance performed better on open courses.</p>
+      <div class="links"><a class="button" href="#results">See the results</a><a href="https://github.com/Lumi010/hierarchical-drone-rl">Project repository</a></div>
+    </header>
+
+    <section class="study-section" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Same opening, two trained policies</h2>
+      <p>Both flights used the same layout, controller, matched training seed, and 15-knot Dryden W20 reference case. These are selected replays. Times are measured in the simulation.</p>
+      <div class="video-pair">
+        <figure><video controls playsinline preload="metadata" aria-label="Goal-guided PPO wall opening replay"><source src="../../assets/goal-guided.mp4" type="video/mp4"><a href="../../assets/goal-guided.mp4">Download goal-guided replay</a></video><figcaption><strong>Goal-guided PPO</strong><span>Obstacle contact at 1.36 s</span></figcaption></figure>
+        <figure><video controls playsinline preload="metadata" aria-label="Sensor-guided PPO wall opening replay"><source src="../../assets/sensor-guided.mp4" type="video/mp4"><a href="../../assets/sensor-guided.mp4">Download sensor-guided replay</a></video><figcaption><strong>Sensor-guided PPO</strong><span>Goal reached at 23.49 s</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="method-heading">
+      <h2 id="method-heading">How we tested it</h2>
+      <div class="study-columns">
+        <div><h3>Training</h3><p>Goal guidance supplied a horizontal movement target pointing toward the goal. Sensor guidance used simulated range readings to favor clearer directions. Each target added an auxiliary loss to the PPO actor. During evaluation, the frozen actor issued velocity and yaw-rate commands, and an SE(3) controller tracked them.</p></div>
+        <div><h3>Assessment</h3><p>Each core method had five training seeds and 262,144 interactions per model. The two guided methods shared the controller, command representation, and test cases. Core training covered open courses and wall openings. Cylinders tested transfer to another layout family.</p></div>
+      </div>
+      <p class="study-detail">The two frozen assessments contained <strong>528 primary flights</strong> and <strong>1,512 extended flights</strong> across the full method rosters. They shared 20 core checkpoints and two calm open-course fixtures seen during training. W20 sets the Dryden turbulence reference at 20 feet. It is distinct from the wind speed sampled during a flight.</p>
+    </section>
+
+    <section class="study-section" id="results" aria-labelledby="results-heading">
+      <p class="eyebrow">Extended assessment</p>
+      <h2 id="results-heading">The better guide depended on the course</h2>
+      <figure class="results-chart">
+        <figcaption>Goals reached per method out of 30 flights on each layout</figcaption>
+        <div class="results-grid">
+          <div class="result-group">
+            <h3>Open course</h3>
+            <div class="chart-row"><span>Goal-guided</span><span class="result-track" aria-hidden="true"><i class="goal-bar" style="--fraction:100%"></i></span><strong>30 / 30</strong></div>
+            <div class="chart-row"><span>Sensor-guided</span><span class="result-track" aria-hidden="true"><i style="--fraction:76.667%"></i></span><strong>23 / 30</strong></div>
+          </div>
+          <div class="result-group">
+            <h3>Wall opening</h3>
+            <div class="chart-row"><span>Goal-guided</span><span class="result-track" aria-hidden="true"></span><strong>0 / 30</strong></div>
+            <div class="chart-row"><span>Sensor-guided</span><span class="result-track" aria-hidden="true"><i style="--fraction:26.667%"></i></span><strong>8 / 30</strong></div>
+          </div>
+        </div>
+      </figure>
+      <p>The core sensor-guided cohort reached <strong>6 of 60</strong> cylinder goals in the primary assessment, all from one seed, and <strong>0 of 60</strong> in the extended assessment. Across layout families, the extended weighted sensor-minus-goal effect was +1.11 percentage points, with an approximate paired 95% interval from −8.89 to +10.00.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="experiments-heading">
+      <h2 id="experiments-heading">What else we tried</h2>
+      <div class="experiment-notes">
+        <details><summary>Prototypes · PPO/PID, recurrent PPO and TD-MPC2</summary><p>We started with PPO and PID to establish the simulation and control interface. LSTM PPO tested whether observation history helped when explicit wind information was withheld. TD-MPC2 tested learned dynamics and planning. These experiments used different tasks and scoring rules from the thesis assessments.</p></details>
+        <details><summary>Learning baselines · vanilla PPO and configured SAC</summary><p>Across 120 assigned flights per method, vanilla PPO reached 4 primary and 2 extended goals. Configured SAC reached 5 primary and 0 extended goals. These results describe the tested configurations and budgets.</p></details>
+        <details><summary>Guidance schedule and controller tuning</summary><p>In the extended bank, fixed sensor guidance reached 31 of 120 goals and the tested decay schedule reached 15 of 120. The direct sensor rule reached 15 of 24 goals with default SE(3) and 19 of 24 with tuned SE(3). Controller-specific PPO retraining was measured separately.</p></details>
+        <details><summary>Exploratory tests and assisted landing</summary><p>The curriculum and clearance-prediction investigations did not advance to the final assessment. The broad-wind training run hit a simulator force guard before that comparison completed. A separate demonstration handed control to the geometric controller for descent after a known partial rotor fault.</p></details>
+      </div>
+    </section>
+
+    <section class="study-section" id="command-resolution" aria-labelledby="commands-heading">
+      <p class="eyebrow">Research note</p>
+      <h2 id="commands-heading">Do finer commands help near moving obstacles?</h2>
+      <p>In a separate comparison, both sensor-guided PPO cohorts trained on the same mix of open, wall, and cylinder layouts, with five paired seeds and 524,288 interactions per model. One cohort executed continuous commands. The other rounded each command component to the nearest of 17 evenly spaced levels during training and evaluation.</p>
+      <p>Continuous execution reached <strong>9 of 30</strong> moving-cylinder goals and 17-bin execution reached <strong>6 of 30</strong>. Both reached <strong>10 of 60</strong> goals across static and moving cylinders combined. The overall paired interval included zero. A follow-up could vary the number of levels while keeping the training budget fixed and evaluating on fresh moving-cylinder layouts.</p>
+    </section>
+
+    <section class="study-section" aria-labelledby="role-heading">
+      <h2 id="role-heading">Project role and scope</h2>
+      <p>I led Group G32’s final-year project, presented the PPO guidance comparisons, and demonstrated the simulator and its saved checkpoints. The study used simulated wind and obstacles. Navigation scores end at goal arrival. Controller-assisted landing after a known rotor fault was a separate experiment.</p>
+      <p>Group G32 completed the project under Dr. Irfan Ali Bacho in the Department of Computer Systems Engineering at Mehran University of Engineering and Technology.</p>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>Muhammad Momin</span><div class="links"><a href="../../#work">All projects</a><a href="../../cv/">CV</a></div></footer>
+</body>
+</html>
