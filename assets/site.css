@@ -114,6 +114,7 @@ p + p { margin-top: .9rem; }
 .cv-section h3 { font-size: 1.1rem; line-height: 1.35; font-weight: 650; }
 .cv-section article + article { margin-top: .85rem; }
 .cv-section p { color: var(--muted); }
+.cv-section .cv-meta { font-size: .9em; margin: .08rem 0 .25rem; }
 .cv-section ul { margin: .45rem 0 0; padding-left: 1.2rem; }
 .cv-section li + li { margin-top: .25rem; }
 
@@ -143,11 +144,17 @@ p + p { margin-top: .9rem; }
   .site-header { align-items: flex-start; justify-content: center; flex-direction: column; padding-block: .65rem; gap: .45rem; }
 }
 @media print {
-  body { background: #fff; color: #111; font-size: 10pt; }
+  body { background: #fff; color: #111; font-size: 10pt; line-height: 1.38; }
   .shell { width: 100%; }
   .site-header, .site-footer, .print-button, .skip { display: none; }
-  .cv-header { padding: 0 0 .8rem; }
+  .cv-header { padding: 0 0 .55rem; }
   .cv-header h1 { font-size: 28pt; }
-  .cv-section { padding: .65rem 0; break-inside: avoid; }
+  .cv-header .links { margin-top: .35rem; }
+  .cv-header .links a { font-size: inherit; }
+  .cv-section { padding: .48rem 0; }
+  .cv-section h2 { font-size: 14pt; margin-bottom: .3rem; break-after: avoid; }
+  .cv-section h3 { font-size: 10.5pt; break-after: avoid; }
+  .cv-section article { break-inside: avoid; }
+  .cv-section article + article { margin-top: .38rem; }
   a, .cv-section p { color: #111; }
 }
