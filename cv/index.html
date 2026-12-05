@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Muhammad Momin’s CV, education, selected projects and contact details.">
+  <meta name="description" content="Muhammad Momin’s CV, research experience, education, and selected software projects.">
   <title>CV | Muhammad Momin</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
@@ -23,9 +23,18 @@
       <button class="print-button" type="button" hidden>Print or save as PDF</button>
     </header>
     <section class="cv-section"><h2>Education</h2><h3>Mehran University of Engineering and Technology</h3><p>Computer Systems Engineering · Jamshoro, Pakistan</p></section>
+    <section class="cv-section"><h2>Research experience</h2>
+      <article>
+        <h3><a href="../research/drone-navigation/">Final-year project lead, Group G32</a></h3>
+        <p>Mehran University of Engineering and Technology · 2026</p>
+        <ul>
+          <li>Led the group’s PyBullet study comparing goal and sensor guidance for PPO quadcopter navigation in simulated wind.</li>
+          <li>Presented results from two fixed assessments of 528 and 1,512 flights. In the extended wall-opening tests, sensor-guided PPO reached 8 of 30 goals versus 0 of 30 for goal-guided PPO.</li>
+        </ul>
+      </article>
+    </section>
     <section class="cv-section"><h2>Selected projects</h2>
       <article><h3><a href="https://github.com/Lumi010/delivery-desk">Delivery Desk</a></h3><p>Built a Python and SQLite webhook outbox with persisted order intents, signed HTTP delivery, automatic retries, and an operator timeline. The integration suite verifies outage recovery and duplicate handling.</p></article>
-      <article><h3><a href="../research/drone-navigation/">G32 Drone Navigation</a></h3><p>Led the final-year project group. Compared goal and sensor guidance for PPO in a PyBullet quadcopter simulation with Dryden turbulence. Documented the layout-dependent findings across two frozen assessments.</p></article>
       <article><h3><a href="https://lumi010.github.io/rl-gridworld/">RL Gridworld</a></h3><p>Built a browser-based Q-learning lab with editable mazes and reward comparisons that learners can share.</p></article>
     </section>
     <section class="cv-section"><h2>Tools used</h2><p>Python, JavaScript, SQLite, Git, GitHub Actions, PyBullet, PPO, and Q-learning.</p></section>

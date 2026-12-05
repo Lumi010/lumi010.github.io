@@ -114,6 +114,8 @@ p + p { margin-top: .9rem; }
 .cv-section h3 { font-size: 1.1rem; line-height: 1.35; font-weight: 650; }
 .cv-section article + article { margin-top: .85rem; }
 .cv-section p { color: var(--muted); }
+.cv-section ul { margin: .45rem 0 0; padding-left: 1.2rem; }
+.cv-section li + li { margin-top: .25rem; }
 
 @media (max-width: 820px) {
   .shell { width: calc(100% - 48px); }
