@@ -1,3 +1,4 @@
+import { reminders, reminderCommand } from "./reminders.js";
 import {
   Client,
   Events,
@@ -29,6 +30,7 @@ if (process.argv.includes("--preview")) {
   const { DISCORD_TOKEN, OWNER_ID } = process.env;
   if (!DISCORD_TOKEN || !/^\d{15,22}$/.test(OWNER_ID))
     throw Error("Set DISCORD_TOKEN and OWNER_ID");
+  const deadlines = reminders("beacon.sqlite");
   const store = openStore("beacon.sqlite");
   const client = new Client({
     intents: [GatewayIntentBits.Guilds],
@@ -55,6 +57,16 @@ if (process.argv.includes("--preview")) {
     );
   client.once(Events.ClientReady, async () => {
     await client.application.commands.create(command);
+    await client.application.commands.create(reminderCommand);
+    const pollDeadlines = () =>
+      deadlines
+        .tick(async (text) => {
+          const owner = await client.users.fetch(OWNER_ID);
+          await owner.send(text);
+        })
+        .catch((error) => console.warn("Reminder pending", error.name));
+    void pollDeadlines();
+    setInterval(pollDeadlines, 60000);
     console.log("Beacon connected");
     let busy = false;
     async function digest() {
@@ -87,12 +99,14 @@ if (process.argv.includes("--preview")) {
   client.on(Events.InteractionCreate, async (interaction) => {
     if (
       !interaction.isChatInputCommand() ||
-      interaction.commandName !== "beacon"
+      !["beacon", "deadline"].includes(interaction.commandName)
     )
       return;
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     if (interaction.user.id !== OWNER_ID)
       return interaction.editReply("Private bot.");
+    if (interaction.commandName === "deadline")
+      return interaction.editReply(deadlines.handle(interaction.options));
     const view = interaction.options.getString("view");
     const symbol =
       interaction.options.getString("ticker")?.trim().toUpperCase() || "";

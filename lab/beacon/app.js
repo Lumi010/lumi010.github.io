@@ -1,5 +1,9 @@
 import { form, get } from "../ui.js";
 const examples = {
+  deadline: [
+    "Example • University application due tomorrow. Your private instance checks every minute and alerts you at 24 hours, one hour and the deadline.",
+    "https://github.com/Lumi010/lumi010.github.io/tree/main/beacon",
+  ],
   hec: [
     "HEC • Stipendium Hungaricum programme. Check the official call for the current cycle.",
     "https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx",
@@ -24,7 +28,9 @@ const examples = {
 const run = form(() => {
   const key = get("view").value;
   get("command").textContent =
-    "/beacon view:" + key + (key === "quote" ? " ticker:OGDC" : "");
+    key === "deadline"
+      ? "/deadline list"
+      : "/beacon view:" + key + (key === "quote" ? " ticker:OGDC" : "");
   const [message, url] = examples[key];
   get("reply").textContent = message;
   get("link").href = url;

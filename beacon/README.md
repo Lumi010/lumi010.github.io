@@ -15,3 +15,7 @@ A single-owner Discord bot for daily checks from Pakistan. Node 24, discord.js, 
 - [PSX](https://dps.psx.com.pk/company/OGDC) public snapshots and [HEC](https://www.hec.gov.pk/english/scholarshipsgrants/lao/pages/default.aspx) programme links depend on page structure. Verify deadlines and delayed prices on the linked pages. Retrieval time is in UTC.
 - [Google Trends](https://trends.google.com/trending?geo=PK) shows Pakistan search topics. [GamerPower](https://www.gamerpower.com/api-read) supplies Epic game giveaways. [Steam](https://store.steampowered.com/search/?specials=1) featured specials use Pakistan as the requested region and a 50% threshold. Store data and region eligibility may change.
 - Static previews contain sample text. Hosting the site alone does not connect a Discord account.
+
+### Deadline reminders
+
+Use `/deadline add label:University application when:2027-01-20 16:00` with a future date and 24-hour Pakistan time. The bot displays the due time in the viewer’s Discord time zone. Use `/deadline list` for the next eight entries or `/deadline remove id:1` to cancel. While running, the bot checks once per minute, sends alerts within 24 hours, within one hour and at the deadline. After downtime it sends only the latest applicable stage. Failed sends retry. Reminders live in the same local database as your watchlist. Completed records expire after a day.
