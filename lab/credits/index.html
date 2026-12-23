@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Credit Ledger · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/credits"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Credit Ledger</h1>
+      <p>
+        Match completed courses to a programme’s subject requirements. Use one
+        credit system throughout and assign each course once.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Subject, minimum credits<textarea id="rules" rows="4" required>
+Mathematics, 12
+Programming, 10
+Systems, 9</textarea></label
+          ><label
+            >Course code, subject, credits<textarea
+              id="courses"
+              rows="9"
+              required
+            >
+M101, Mathematics, 3
+M103, Mathematics, 4
+P101, Programming, 4
+P205, Programming, 4
+P209, Programming, 3
+CS44, Systems, 3
+CS52, Systems, 4</textarea></label
+          ><button>Check coverage</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2>Subject coverage</h2>
+          <div id="chart"></div>
+          <p id="summary"></p>
+          <button id="save">Download subject report</button>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Replace both example lists with the programme requirements and
+              your own course codes. This worksheet credits each code once and
+              caps coverage at the subject minimum. Confirm official equivalence
+              with the admissions office. No ECTS conversion or admissions
+              decision is inferred.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

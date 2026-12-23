@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CPU Timeline · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/scheduler"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>CPU Timeline</h1>
+      <p>
+        Compare response time and completion time when short jobs arrive behind
+        a long-running process.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Job, arrival, CPU burst<textarea id="jobs" rows="8" required>
+Render,0,16
+Chat,1,2
+Upload,2,3
+Editor,5,4
+Audio,7,1</textarea></label
+          ><label
+            >Round-robin quantum<input
+              id="quantum"
+              type="number"
+              min="1"
+              max="500"
+              required
+              value="3" /></label
+          ><button>Compare schedules</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2>Execution order</h2>
+          <div id="timeline"></div>
+          <div id="table"></div>
+          <button id="save">Download results</button>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              This discrete-event model uses a single CPU with zero
+              context-switch overhead. FCFS serves jobs by arrival. SJF chooses
+              the shortest available burst without preemption. Round robin
+              serves at most one quantum and enqueues arrivals before
+              reinserting the running job. Response is first dispatch minus
+              arrival. Turnaround includes waiting and execution. All times use
+              the same arbitrary unit.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

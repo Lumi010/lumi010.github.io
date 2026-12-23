@@ -11,3 +11,8 @@ The portfolio uses vanilla browser modules and a separate Node 24 Discord proces
 - [Gig Gauge](lab/gig/) estimates effective pay. [Upload Fit](lab/fit/) targets a byte cap. [Deadline Desk](lab/DeadlineDesk/) keeps application records in the browser.
 
 Run `npm test` after installing dependencies. The tests use synthetic inputs and a memory database. Feed checks are separate and use the network. The public site contains no Discord token or account database.
+## Additional interactive studies
+
+- [Route Lab](lab/routes/) compares BFS, Dijkstra and A* on editable weighted maps. Use Copy map link to share a reproducible layout.
+- [CPU Timeline](lab/scheduler/) simulates round robin, shortest job first and first come first served. The export reports per-job response, wait and turnaround.
+- [Credit Ledger](lab/credits/) maps course codes to admissions subject requirements with duplicate detection and a local evidence report.

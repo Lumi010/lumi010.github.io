@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Route Lab · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/routes"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Route Lab</h1>
+      <p>
+        When does the shortest path take longer? Draw obstacles or slow terrain,
+        then compare three search strategies on the same map.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Paint terrain<select id="brush">
+              <option value="0">Wall</option>
+              <option value="6">Slow ground (cost 6)</option>
+              <option value="1">Clear (cost 1)</option>
+            </select></label
+          ><label
+            >Inspect search<select id="engine">
+              <option>A*</option>
+              <option>Dijkstra</option>
+              <option>BFS</option>
+            </select></label
+          ><button>Replay search</button
+          ><button type="button" id="reset">Reset map</button
+          ><button type="button" id="empty">Empty map</button
+          ><button type="button" id="share">Copy map link</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2>Start → Goal</h2>
+          <canvas
+            width="775"
+            height="475"
+            style="touch-action: none"
+            aria-label="Editable route grid. Drag to draw."
+          ></canvas>
+          <p>
+            Dark walls block movement. Sand costs six. Turquoise marks explored
+            cells and red marks the final route.
+          </p>
+          <div id="table"></div>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              All searches use the same four directions. Breadth-first search
+              prioritizes move count. Dijkstra minimizes cost. A* adds Manhattan
+              distance as an admissible heuristic since each move costs at least
+              one. Explored counts include the start and goal. The map link
+              stores terrain in its fragment.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
