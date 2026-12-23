@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Beacon · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/beacon"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Beacon</h1>
+      <p>
+        Preview a private Discord briefing. These are sample messages. The
+        Node.js bot fetches current data on your computer.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Preview command<select id="view">
+              <option>hec</option>
+              <option>quote</option>
+              <option>trends</option>
+              <option>epic</option>
+              <option>steam</option>
+            </select></label
+          ><button>Show sample</button
+          ><a
+            href="https://github.com/Lumi010/lumi010.github.io/tree/main/beacon"
+            >Set up your bot ↗</a
+          >
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2 id="command"></h2>
+          <p id="reply"></p>
+          <a id="link">Visit source ↗</a>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Beacon uses Discord slash commands, a private owner check and
+              SQLite. It checks the first four results per feed every six hours,
+              suppresses repeat messages and tracks up to ten PSX symbols. The
+              bot has to stay running to send direct messages. A quote can be
+              delayed. Always check the source for deadlines, price and
+              availability.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

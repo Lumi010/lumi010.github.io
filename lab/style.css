@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f4ef;
+  color: #142b29;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+nav,
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+nav {
+  padding: 24px 0;
+  border-bottom: 1px solid #cad2ce;
+}
+a {
+  color: #095b52;
+  text-underline-offset: 4px;
+}
+h1 {
+  font: normal clamp(44px, 7vw, 82px)/1.04 Georgia;
+  letter-spacing: -0.055em;
+  margin: 40px 0 12px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+p {
+  max-width: 68ch;
+  color: #425955;
+}
+section {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 22px;
+  margin: 32px 0;
+}
+form,
+article {
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #d9e0da;
+  padding: clamp(18px, 3vw, 32px);
+  min-width: 0;
+}
+form {
+  align-self: start;
+}
+input,
+button,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  border-radius: 8px;
+  padding: 9px;
+  border: 1px solid #adbfb9;
+  background: white;
+  color: inherit;
+  margin: 5px 0 14px;
+}
+button {
+  background: #0d5045;
+  color: white;
+  border: 0;
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  background: #136c60;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+label,
+small {
+  font-size: 14px;
+  font-weight: 550;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+#metrics div {
+  background: #eff6f2;
+  padding: 15px;
+  border-radius: 12px;
+}
+strong {
+  display: block;
+  font: normal 29px Georgia;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+#chart {
+  margin: 22px 0;
+}
+.bar {
+  margin: 16px 0;
+  font: 14px monospace;
+}
+meter {
+  flex: 1;
+  height: 29px;
+  min-width: 0;
+  accent-color: #0a796e;
+}
+canvas,
+img {
+  max-width: 100%;
+  border-radius: 9px;
+}
+canvas {
+  width: 100%;
+  background: #102d2a;
+}
+#status {
+  color: #9f351a;
+}
+pre {
+  overflow: auto;
+  padding: 14px;
+  background: #f4f6f3;
+}
+details {
+  margin: 24px 0;
+}
+summary {
+  cursor: pointer;
+}
+@media (max-width: 750px) {
+  section {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    margin-top: 24px;
+  }
+  nav {
+    font-size: 14px;
+  }
+}

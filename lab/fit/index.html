@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Upload Fit · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/fit"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Upload Fit</h1>
+      <p>
+        Prepare an image for a portal’s file limit. The original stays on your
+        device. Preview the actual JPEG before downloading.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Choose JPG, PNG or WebP<input
+              type="file"
+              id="file"
+              accept="image/jpeg,image/png,image/webp"
+              required /></label
+          ><label
+            >Maximum file size in KB<input
+              type="number"
+              id="limit"
+              required
+              min="10"
+              max="20000"
+              value="500" /></label
+          ><label
+            >Maximum long edge in pixels<input
+              type="number"
+              id="edge"
+              min="100"
+              max="4096"
+              required
+              value="1800" /></label
+          ><button>Fit to limit</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <p id="hint">
+            Your preview will appear here. Transparent areas become white.
+          </p>
+          <img id="preview" alt="Compressed JPEG preview" hidden /><button
+            id="save"
+            disabled
+          >
+            Download JPEG
+          </button>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              The browser scales down without enlarging, then searches JPEG
+              quality settings against an exact byte budget (1 KB = 1,000
+              bytes). If a low quality setting still exceeds the limit,
+              dimensions shrink in steps. The browser draws decoded pixels onto
+              a clean canvas, omitting original camera metadata. Check the
+              resulting text for readability.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,79 +1,68 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected software engineering and applied machine learning projects by Muhammad Momin.">
-  <title>Muhammad Momin | Software &amp; Applied ML</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header shell">
-    <a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="32" height="32"> Muhammad Momin</a>
-    <nav aria-label="Main navigation">
-      <a href="#work">Work</a><a href="research/drone-navigation/">Research</a><a href="cv/">CV</a>
-    </nav>
-  </header>
-  <main id="main" class="shell">
-    <section class="intro">
-      <p class="eyebrow">Software engineering · Applied ML</p>
-      <h1>Muhammad<br class="name-break"> Momin<span class="period">.</span></h1>
-      <div class="intro-aside">
-        <p>I’m a Computer Systems Engineering student at MUET. My work includes a webhook delivery service, an interactive learning lab, and a study of how drones learn to navigate around obstacles.</p>
-        <div class="links"><a href="cv/">View CV</a><a href="https://github.com/Lumi010">GitHub</a><a href="https://www.linkedin.com/in/muhammad-momin-52654527a/">LinkedIn</a></div>
-      </div>
-    </section>
-
-    <section class="work" id="work" aria-labelledby="work-heading">
-      <div class="section-head"><h2 id="work-heading">Selected work</h2></div>
-      <article class="feature">
-        <div class="feature-copy">
-          <p class="eyebrow">Backend engineering</p>
-          <h3>Delivery Desk</h3>
-          <p>A webhook delivery service that can save an order through an outage and retry its notification after the receiver comes back.</p>
-          <ul class="facts"><li>Python and SQLite</li><li>15 automated tests</li></ul>
-          <div class="links"><a class="button" href="https://github.com/Lumi010/delivery-desk#readme">Watch demo</a><a href="https://github.com/Lumi010/delivery-desk/blob/main/docs/DESIGN.md">Read the design</a></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      property="og:image"
+      content="https://lumi010.github.io/assets/preview.jpg"
+    />
+    <meta
+      property="og:title"
+      content="Muhammad Momin — Engineering Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Interactive systems research, applied machine learning and practical browser tools."
+    />
+    <meta property="og:url" content="https://lumi010.github.io/" />
+    <title>Muhammad Momin — Computer Systems Engineering</title>
+    <meta
+      name="description"
+      content="Muhammad Momin's engineering portfolio. Interactive experiments in memory systems, applied ML, automation and personal tools."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="assets/home.css" />
+  </head>
+  <body>
+    <header>
+      <a class="identity" href="./"><b>MM</b> Muhammad Momin</a>
+      <nav>
+        <a href="#work">Projects</a
+        ><a href="research/drone-navigation/">Research</a><a href="cv/">CV ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="copy">
+          <small>Computer Systems Engineering</small>
+          <h1>Muhammad<br />Momin<span>.</span></h1>
+          <p>
+            I build software that makes systems easier to understand, from
+            memory caches to drones navigating in wind.
+          </p>
+          <div class="links">
+            <a class="primary" href="#work">Explore projects ↓</a
+            ><a href="https://github.com/Lumi010">GitHub ↗</a
+            ><a href="https://www.linkedin.com/in/muhammad-momin-52654527a/"
+              >LinkedIn ↗</a
+            >
+          </div>
         </div>
-        <a class="project-media delivery-media" href="https://github.com/Lumi010/delivery-desk#readme" aria-label="Watch Delivery Desk recover a webhook">
-          <img src="assets/delivery-desk.png" alt="A Delivery Desk attempt history records an HTTP 503 followed by an HTTP 200." fetchpriority="high">
-        </a>
-      </article>
-
-      <div class="projects">
-        <article class="project">
-          <a class="project-media research-media" href="research/drone-navigation/" aria-label="Read the drone navigation case study">
-            <div class="mini-result" aria-hidden="true">
-              <span>Extended assessment</span>
-              <strong>Wall opening</strong>
-              <div class="mini-row"><span>Sensor-guided</span><span class="result-track"><i></i></span><b>8 / 30</b></div>
-              <div class="mini-row"><span>Goal-guided</span><span class="result-track"></span><b>0 / 30</b></div>
-            </div>
-          </a>
-          <p class="eyebrow">Final-year research · Group G32</p>
-          <h3>Drone navigation in wind</h3>
-          <p>We trained PPO policies to fly a simulated quadcopter and measured when obstacle clearance helped it reach a goal.</p>
-          <div class="links"><a href="research/drone-navigation/">Read case study</a><a href="https://github.com/Lumi010/hierarchical-drone-rl">Source</a></div>
-        </article>
-        <article class="project">
-          <a class="project-media grid-media" href="https://lumi010.github.io/rl-gridworld/" aria-label="Try RL Gridworld">
-            <img src="assets/gridworld.png" alt="The Gridworld reward lab shows a grid, training controls, and a policy comparison." loading="lazy">
-          </a>
-          <p class="eyebrow">Interactive machine learning</p>
-          <h3>RL Gridworld</h3>
-          <p>Build a maze in the browser, change how moves are rewarded, and compare the routes two Q-learning agents discover.</p>
-          <div class="links"><a href="https://lumi010.github.io/rl-gridworld/">Try the lab</a><a href="https://github.com/Lumi010/rl-gridworld">Source</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="note" aria-labelledby="notes-heading">
-      <h2 id="notes-heading">Research note</h2>
-      <div><h3><a href="research/drone-navigation/#command-resolution">Do finer commands help near moving obstacles?</a></h3>
-      <p>We compared continuous and 17-level commands using matched training runs. The moving-cylinder result raised a question worth testing on new layouts.</p></div>
-    </section>
-  </main>
-  <footer class="site-footer shell"><span>Muhammad Momin</span><div class="links"><a href="mailto:imominsial11@gmail.com">Email</a><a href="https://www.linkedin.com/in/muhammad-momin-52654527a/">LinkedIn</a></div></footer>
-</body>
+        <canvas id="field" width="960" height="900" aria-hidden="true"></canvas>
+      </section>
+      <section id="work">
+        <div class="heading">
+          <h2>Selected work</h2>
+          <div id="filters" aria-label="Filter projects"></div>
+        </div>
+        <div id="projects"></div>
+      </section>
+    </main>
+    <footer>
+      <a href="mailto:imominsial11@gmail.com">Email me ↗</a
+      ><a href="#">Back to top ↑</a>
+    </footer>
+    <script type="module" src="assets/home.js"></script>
+  </body>
 </html>

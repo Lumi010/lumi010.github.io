@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Session Lens · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/market"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Session Lens</h1>
+      <p>
+        Explore price swings, drawdowns and volume in your own PSX daily
+        history. Paste a CSV with one row per trading day.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Date, close, volume<textarea
+              id="data"
+              required
+              rows="10"
+              spellcheck="false"
+            ></textarea></label
+          ><button>Analyze sessions</button
+          ><button id="reset" type="button">Use synthetic data</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2 id="range"></h2>
+          <canvas
+            width="960"
+            height="440"
+            aria-label="Closing prices and volume by session"
+          ></canvas>
+          <p id="summary"></p>
+          <button id="save">Export session metrics</button>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Green traces closing prices. The amber band marks the largest
+              peak-to-trough decline. Blue columns are session volume. A
+              trailing mean includes up to 20 sessions. No network requests are
+              needed. Use adjusted closes for comparability across splits. No
+              dividends, costs or missing sessions are inferred.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

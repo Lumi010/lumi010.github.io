@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Backup Clock · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/backup"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Backup Clock</h1>
+      <p>
+        Estimate how long a battery can keep your router, lights and workstation
+        running through a power cut.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Bank voltage (V)<input
+              id="volts"
+              type="number"
+              required
+              min="1"
+              max="1000"
+              value="12" /></label
+          ><label
+            >Bank capacity (Ah)<input
+              id="capacity"
+              type="number"
+              required
+              min="1"
+              max="10000"
+              value="150" /></label
+          ><label
+            >Usable charge (%)<input
+              id="usable"
+              type="number"
+              min="1"
+              max="100"
+              required
+              value="50" /></label
+          ><label
+            >Inverter efficiency (%)<input
+              id="eff"
+              type="number"
+              min="1"
+              max="100"
+              required
+              value="85" /></label
+          ><label
+            >Outage (hours)<input
+              id="hours"
+              type="number"
+              min=".25"
+              step=".25"
+              max="48"
+              required
+              value="4" /></label
+          ><label
+            >Appliances, watts and count<textarea id="loads" rows="6" required>
+Router, 12, 1
+LED bulb, 9, 3
+Fan, 65, 2
+Desktop, 240, 1</textarea></label
+          ><button>Calculate runtime</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2>Share of connected load</h2>
+          <div id="chart"></div>
+          <h2>What could I switch off?</h2>
+          <div id="options"></div>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Usable AC energy = bank volts × amp-hours × usable fraction ×
+              efficiency. Runtime divides that estimate by constant load. Use
+              measured wattage where possible. The estimate excludes ageing,
+              variable load, temperature, idle draw and discharge-rate effects.
+              It cannot establish safe wiring, peak power or inverter
+              compatibility.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

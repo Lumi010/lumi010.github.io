@@ -1,0 +1,13 @@
+{
+  "name": "momin-engineering",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "preview": "node beacon/main.js --preview",
+    "bot": "node beacon/main.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0"
+  }
+}

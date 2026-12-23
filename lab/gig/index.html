@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gig Gauge · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/gig"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Gig Gauge</h1>
+      <p>
+        What does an hour of accepted gameplay footage actually earn after
+        setup, rejected clips, uploads and transfer fees?
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >USD per accepted hour<input
+              type="number"
+              min="0"
+              step=".01"
+              id="rate"
+              value="8"
+              required /></label
+          ><label
+            >Recorded minutes<input
+              type="number"
+              min="1"
+              id="minutes"
+              value="90"
+              required /></label
+          ><label
+            >Extra work minutes<input
+              type="number"
+              min="0"
+              id="extra"
+              value="25"
+              required /></label
+          ><label
+            >Acceptance (%)<input
+              type="number"
+              min="1"
+              max="100"
+              id="pass"
+              value="85"
+              required /></label
+          ><label
+            >Transfer fee (%)<input
+              type="number"
+              id="fee"
+              min="0"
+              max="99"
+              value="2"
+              step=".1"
+              required /></label
+          ><label
+            >Target hourly USD<input
+              type="number"
+              id="target"
+              value="5"
+              min="0"
+              step=".1"
+              required /></label
+          ><button>Compare scenarios</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2>Effective hourly pay by approval rate</h2>
+          <div id="chart"></div>
+          <p id="summary"></p>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Estimated net pay equals accepted hours times the listed rate,
+              less the percentage fee. Effective hourly earnings divide by the
+              total time you spend on the task. Enter only extra time that does
+              not overlap your recording. These are editable examples. Fixed
+              fees and taxes are excluded.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
