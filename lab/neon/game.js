@@ -1,3 +1,4 @@
+import { signed, showReward, recordOutcome, clearDecisions, rememberMove } from "./feedback.js";
 import { driver, advance, boost } from "./race.js";
 import { createTrainingPanel } from "./training.js";
 import { draw } from "./art.js";
@@ -29,14 +30,13 @@ const storage = {
 };
 let best = storage.read("best");
 const training = createTrainingPanel(storage);
-const signed = (value) =>
-  value > 0 ? "+" + value : String(value).replace("-", "−");
 let pending;
 function record() {
   get("record").textContent = "BEST  " + (best ? best.toFixed(2) + "s" : "—");
 }
 function reset() {
   pending = undefined;
+  clearDecisions();
   get("rewards").replaceChildren();
   get("trail").replaceChildren(
     ...Array.from({ length }, () => document.createElement("i")),
@@ -57,6 +57,7 @@ function decide() {
   const gate = track[ai.passed];
   const row = values(training.table, ai.lane, gate);
   const action = choose(row, random);
+  rememberMove(ai.lane, actions[action], row[action]);
   ai.lane = move(ai.lane, action);
   get("action").textContent = actions[action];
   get("values").replaceChildren(
@@ -161,35 +162,6 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && phase === "playing") pause();
 });
-function rewardEvent(value, point) {
-  const tone = value > 0 ? "win" : value < 0 ? "loss" : "neutral";
-  const label = value > 0 ? "PAD" : value < 0 ? "HIT" : "CLEAR";
-  const mark = get("trail").children[ai.passed - 1];
-  mark.className = tone;
-  mark.title = "Gate " + ai.passed + " · " + label + " " + signed(value);
-  get("score").textContent = signed(ai.score);
-  const lastGate = get("lastGate");
-  lastGate.className = tone;
-  lastGate.textContent = label + " " + signed(value);
-  get("feedback").textContent =
-    "Pads " +
-    ai.hits +
-    " · Crashes " +
-    ai.crashes +
-    " · Clear " +
-    (ai.passed - ai.hits - ai.crashes);
-  if (phase === "finished") return;
-  const tag = document.createElement("div");
-  tag.className = "floatReward " + tone;
-  tag.style.left =
-    (point ? Math.min(86, Math.max(14, point.x / 6.4)) : 82) + "%";
-  tag.style.top = (point ? Math.max(40, point.y / 3.6) : 65) + "%";
-  const text = document.createElement("span");
-  text.textContent = "AI " + label;
-  tag.append(text, signed(value));
-  tag.addEventListener("animationend", () => tag.remove(), { once: true });
-  get("rewards").append(tag);
-}
 function tick(dt) {
   time += dt;
   notice -= dt;
@@ -201,6 +173,7 @@ function tick(dt) {
   const outcome = advance(ai, dt, track);
   boost(ai);
   if (outcome !== undefined) {
+    recordOutcome(ai.passed, outcome);
     pending = outcome;
     if (ai.passed < length) decide();
   }
@@ -209,7 +182,7 @@ function tick(dt) {
 function render() {
   const point = draw(player, ai, track, time);
   if (pending !== undefined) {
-    rewardEvent(pending, point);
+    showReward(ai, pending, point, phase === "finished");
     pending = undefined;
   }
   const gap = player.distance - ai.distance;

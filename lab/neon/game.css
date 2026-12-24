@@ -507,3 +507,8 @@ summary {
     opacity: 0;
   }
 }
+
+.history { overflow:auto; max-height:220px; }
+.history table { width:100%; font:12px monospace; text-align:left; border-collapse:collapse; }
+.history :is(td,th) { padding:6px 2px; border-bottom:1px solid #ffffff25; white-space:nowrap; }
+.history th { position:sticky; top:0; background:#161129; }

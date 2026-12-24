@@ -3,8 +3,8 @@
 }
 body {
   margin: 0;
-  background: #f3f4ef;
-  color: #142b29;
+  background: #f7f7f4;
+  color: #192630;
   font:
     16px/1.55 system-ui,
     sans-serif;
@@ -25,13 +25,13 @@ nav {
   border-bottom: 1px solid #cad2ce;
 }
 a {
-  color: #095b52;
+  color: var(--accent);
   text-underline-offset: 4px;
 }
 h1 {
-  font: normal clamp(44px, 7vw, 82px)/1.04 Georgia;
+  font: normal clamp(36px, 5vw, 60px)/1.04 Georgia;
   letter-spacing: -0.055em;
-  margin: 40px 0 12px;
+  margin: 26px 0 12px;
 }
 h2 {
   font-size: 19px;
@@ -49,7 +49,7 @@ section {
 }
 form,
 article {
-  border-radius: 18px;
+  border-radius: 10px;
   background: white;
   border: 1px solid #d9e0da;
   padding: clamp(18px, 3vw, 32px);
@@ -73,7 +73,7 @@ textarea {
   margin: 5px 0 14px;
 }
 button {
-  background: #0d5045;
+  background: var(--accent);
   color: white;
   border: 0;
   padding: 12px 15px;
@@ -81,7 +81,7 @@ button {
   font-weight: 600;
 }
 button:hover {
-  background: #136c60;
+  background: color-mix(in srgb, var(--accent), black 17%);
 }
 button:disabled {
   opacity: 0.45;
@@ -109,7 +109,7 @@ strong {
   overflow-wrap: anywhere;
 }
 #chart {
-  margin: 22px 0;
+  margin: 18px 0;
 }
 .bar {
   margin: 16px 0;
@@ -155,3 +155,15 @@ summary {
     font-size: 14px;
   }
 }
+
+h1 img {
+  width: .84em;
+  vertical-align: -.05em;
+  margin-right: .32em;
+}
+form { border-top: 3px solid var(--accent); }
+#metrics div { border-left: 3px solid var(--accent); padding-left: 12px; }
+#metrics strong { font-variant-numeric: tabular-nums; }
+input, textarea, select, meter { accent-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media(max-width:420px) { h1 { font-size:32px; } }

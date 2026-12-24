@@ -13,11 +13,12 @@
       content="Race a learning rival across a neon coastal highway. Three lanes, 32 gates, one finish."
     />
     <link rel="stylesheet" href="game.css" />
+    <link rel="icon" href="icon.svg" />
   </head>
   <body>
     <header>
       <a href="../../">← Portfolio</a><b><i>///</i> NEON SPLIT</b
-      ><a href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/neon"
+      ><a href="https://github.com/Lumi010/neon-split"
         >Code ↗</a
       >
     </header>
@@ -132,6 +133,16 @@
               the last 10 training runs averaged at each point. Training stays
               in this browser.
             </p>
+          </details>
+          <details>
+            <summary>Rival’s last decisions</summary>
+            <p>Newest gate first. Lane is where the car started. Q estimates future return including this gate. The last column shows the immediate reward.</p>
+            <div class="history">
+              <table>
+                <thead><tr><th>Gate</th><th>Lane</th><th>Move</th><th>Q</th><th>Reward</th></tr></thead>
+                <tbody id="decisions"></tbody>
+              </table>
+            </div>
           </details>
           <button id="export">Download training CSV ↓</button>
         </aside>

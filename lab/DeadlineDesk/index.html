@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deadline Desk</title><meta name="description" content="A local application tracker with calendar export.">
-<link rel="stylesheet" href="./style.css"><script type="module" src="./src/app.js"></script></head>
-<body><header><div class="shell nav"><a class="brand" href="./"><span class="mark" aria-hidden="true">D</span> Deadline Desk</a><button id="new" class="primary">+ Add application</button></div></header>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./src/app.js"></script>  <link rel="icon" href="icon.svg" />
+  </head>
+<body><header><div class="shell nav"><a class="brand" href="./"><img src="icon.svg" width="32" height="32" alt=""> Deadline Desk</a><button id="new" class="primary">+ Add application</button></div></header>
 <main class="shell"><section class="heading"><p id="clock" class="eyebrow"></p><h1>Application tracker</h1><p>See what’s due, what you’ve sent, and what needs your attention.</p></section>
 <section id="metrics" class="metrics" aria-label="Application totals"></section>
 <section class="board" aria-labelledby="board-title"><div class="board-head"><div><h2 id="board-title">Applications</h2><p id="count"></p></div><div class="actions"><button id="calendar">Export calendar</button><button id="export">Back up</button><button id="import">Import</button><input id="backup" type="file" accept=".json,application/json" hidden></div></div>
 <div class="filters"><input type="search" id="search" aria-label="Search applications" placeholder="Search applications"><select id="kind" aria-label="Filter by type"><option value="">All types</option></select><select id="status" aria-label="Filter by status"><option value="">All statuses</option></select></div>
 <p class="notice" id="sample-note" hidden>Sample records are included for the demo. <button id="clear-samples" class="link">Remove samples</button></p>
 <div id="records" class="records"></div></section>
-<div role="status" id="message" class="message"></div><footer>Stored in this browser. Download a backup to keep a copy.</footer></main>
+<div role="status" id="message" class="message"></div><footer>Stored in this browser. Download a backup to keep a copy.</footer><footer style="padding:24px 0"><a href="../../">Portfolio</a> · <a href="https://github.com/Lumi010/deadline-desk">Source code</a></footer></main>
 <dialog id="editor"><form id="application"><div class="dialog-head"><h2 id="editor-title">Add application</h2><button id="close" type="button" aria-label="Close">×</button></div>
 <label>Title<input name="title" required maxlength="100"></label><label>Organization<input name="organization" required maxlength="100"></label>
 <div class="fields"><label>Type<select name="kind" required></select></label><label>Status<select name="status" required></select></label></div>

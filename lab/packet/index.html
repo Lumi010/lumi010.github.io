@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Packet Check · Application documents</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <nav><a href="https://lumi010.github.io/">← Muhammad Momin</a><a href="https://github.com/Lumi010/packet-check">Source code ↗</a></nav>
+  <main>
+    <header>
+      <img src="icon.svg" alt="" width="58" height="58">
+      <h1>Packet Check</h1>
+      <p>Catch a duplicate PDF or an oversized photo before you submit. Your files stay on this device.</p>
+    </header>
+    <aside>
+      <h2 id="count" aria-live="polite"></h2>
+      <progress max="5" value="0"></progress>
+      <p id="size"></p>
+      <button id="save" disabled>Download ZIP ↓</button>
+      <p id="status" role="status"></p>
+      <button id="sample">Try sample documents</button>
+      <button id="clear">Clear files</button>
+      <details><summary>What gets checked?</summary>
+        <p>Edit the example requirements to match your portal. Limits use decimal MB. Each file is capped at 20 MB and the packet at 60 MB.</p>
+        <p>The app compares headers, file extensions, sizes and SHA-256 fingerprints. Read the contents yourself to confirm identity, page count and validity.</p>
+        <p>The archive contains numbered copies named after the rows. Original filenames and local paths are omitted.</p>
+      </details>
+    </aside>
+    <section>
+      <div class="heading"><h2>Application documents</h2><button id="add">+ Add row</button></div>
+      <div id="list"></div>
+      <p class="note">Change a document name, format or size limit directly in its row. Choose a file or drop it onto the row.</p>
+    </section>
+  </main>
+  <template id="row">
+    <article>
+      <input aria-label="Document name" maxlength="52">
+      <select aria-label="Format"><option>PDF</option><option>JPG</option><option>PNG</option></select>
+      <label><input type="number" min="0.01" step="0.01" max="20" aria-label="Limit in MB"> MB</label>
+      <button class="remove" aria-label="Remove row">×</button>
+      <label class="pick"><span>Choose file</span><input type="file"></label>
+      <output></output>
+    </article>
+  </template>
+</body>
+</html>

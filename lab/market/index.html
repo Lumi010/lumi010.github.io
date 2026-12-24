@@ -5,17 +5,18 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Session Lens · Muhammad Momin</title>
     <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" href="icon.svg" />
   </head>
-  <body>
+  <body style="--accent:#116356">
     <main>
       <nav>
         <a href="../../">← Muhammad Momin</a
         ><a
-          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/market"
+          href="https://github.com/Lumi010/session-lens"
           >Source code ↗</a
         >
       </nav>
-      <h1>Session Lens</h1>
+      <h1><img src="icon.svg" alt="" />Session Lens</h1>
       <p>
         Explore price swings, drawdowns and volume in your own PSX daily
         history. Paste a CSV with one row per trading day.
@@ -41,6 +42,8 @@
             height="440"
             aria-label="Closing prices and volume by session"
           ></canvas>
+          <input type="range" min="0" id="session" aria-label="Trading session" />
+          <output id="quote" for="session"></output>
           <p id="summary"></p>
           <button id="save">Export session metrics</button>
           <details>

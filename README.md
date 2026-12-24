@@ -1,29 +1,38 @@
-# Muhammad Momin · Engineering portfolio
+# Muhammad Momin
 
-[Live site](https://lumi010.github.io/) · [Research](research/drone-navigation/)
+[Portfolio](https://lumi010.github.io/) · [Independent drone navigation research](research/drone-navigation/) · [GridWorld](https://github.com/Lumi010/rl-gridworld) · [LoadShift](https://github.com/Lumi010/loadshift) · [Delivery Desk](https://github.com/Lumi010/delivery-desk)
 
-The portfolio uses vanilla browser modules. Serve the checkout over HTTP with `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000. Microphone access needs localhost or HTTPS.
+![Portfolio homepage](assets/preview.jpg)
 
-- [Cache Bench](lab/cache/) compares three replacement policies on matched traces. [Methods and results](lab/cache/README.md).
-- [Room Tone](lab/mic/) samples microphone levels locally. [Capture Check](lab/CaptureCheck/) reviews WAV batches.
-- [Session Lens](lab/market/) analyzes daily price history. [Backup Clock](lab/backup/) estimates runtime for constant loads.
-- [Gig Gauge](lab/gig/) estimates effective pay. [Upload Fit](lab/fit/) targets a byte cap. [Deadline Desk](lab/DeadlineDesk/) keeps application records in the browser.
+## Play Neon Split
 
-Run `npm test` with Node 24 to check the models and published research table.
-## Additional interactive studies
+[Race the rival](lab/neon/) and compare its choices before and after training. A blue pad earns two points. Hitting a barrier costs three.
 
-- [Route Lab](lab/routes/) compares BFS, Dijkstra and A* on editable weighted maps. Use Copy map link to share a reproducible layout.
-- [CPU Timeline](lab/scheduler/) simulates round robin, shortest job first and first come first served. The export reports per-job response, wait and turnaround.
-- [Credit Ledger](lab/credits/) maps course codes to admissions subject requirements with duplicate detection and a local evidence report.
-- [Retry Storm](lab/retries/) models clients reconnecting after an outage. Change capacity and seed to inspect retry traffic, pending requests and completion time.
-- [Clip Log](lab/clips/) marks intervals in local video and exports an edit list with millisecond timestamps.
-- [Sheet Press](lab/sheets/) enumerates mixed row orientations for printing artwork and exports a self-contained SVG at physical size.
-- [Focus Check](lab/focus/) compares document photos by local contrast and exposure. White backgrounds, grain and framing can influence these measurements.
+![Race in progress](lab/neon/demo.jpg)
 
-## Repeat the browser checks
+## Projects
 
-Install Node 24, run `npm ci` and install the matching browser with `npx playwright-core install chromium`. Start `python -m http.server 8622 --bind 127.0.0.1` from this directory in another terminal. Then run `npm run browser`. To use another deployment, set BASE to its full address including the trailing slash. Chromium uses a simulated microphone. The checks use only the included public media fixtures.
+| Demo | Experiment or tool | Repository |
+| --- | --- | --- |
+| [Packet Check](https://lumi010.github.io/lab/packet/) | Review an application folder and export a ZIP. | [Code](https://github.com/Lumi010/packet-check) |
+| [Neon Split](https://lumi010.github.io/lab/neon/) | Race a learning rival through 32 gates. Give it 50 practice runs and try again. | [Code](https://github.com/Lumi010/neon-split) |
+| [Session Lens](https://lumi010.github.io/lab/market/) | Load daily stock prices and check trading volume during the biggest drop. | [Code](https://github.com/Lumi010/session-lens) |
+| [Route Lab](https://lumi010.github.io/lab/routes/) | Draw a map and see why three search methods take different paths. | [Code](https://github.com/Lumi010/route-lab) |
+| [CPU Timeline](https://lumi010.github.io/lab/scheduler/) | See how long a short task waits behind a long one under three scheduling rules. | [Code](https://github.com/Lumi010/cpu-timeline) |
+| [Credit Ledger](https://lumi010.github.io/lab/credits/) | Match courses to admission requirements without counting credits twice. | [Code](https://github.com/Lumi010/credit-ledger) |
+| [Backup Clock](https://lumi010.github.io/lab/backup/) | Find out how long the lights and fans can stay on during a power cut. | [Code](https://github.com/Lumi010/backup-clock) |
+| [Cache Bench](https://lumi010.github.io/lab/cache/) | Replay the same requests with three cache policies and compare hit rates. | [Code](https://github.com/Lumi010/cache-bench) |
+| [Room Tone](https://lumi010.github.io/lab/mic/) | Test your microphone for background noise and clipping before recording. | [Code](https://github.com/Lumi010/room-tone) |
+| [Gig Gauge](https://lumi010.github.io/lab/gig/) | See what a recording gig pays per hour after setup, fees and rejected clips. | [Code](https://github.com/Lumi010/gig-gauge) |
+| [Upload Fit](https://lumi010.github.io/lab/fit/) | Shrink a photo to fit a form’s file limit without sending it to a server. | [Code](https://github.com/Lumi010/upload-fit) |
+| [Focus Check](https://lumi010.github.io/lab/focus/) | Compare two photos of a document for blur and uneven lighting. | [Code](https://github.com/Lumi010/focus-check) |
+| [Sheet Press](https://lumi010.github.io/lab/sheets/) | Fit more labels on a sheet of paper and save a print file. | [Code](https://github.com/Lumi010/sheet-press) |
+| [Retry Storm](https://lumi010.github.io/lab/retries/) | What happens when thousands of clients reconnect at the same time? | [Code](https://github.com/Lumi010/retry-storm) |
+| [Capture Check](https://lumi010.github.io/lab/CaptureCheck/) | Check a batch of WAV recordings against a client’s requirements. | [Code](https://github.com/Lumi010/capture-check) |
+| [Deadline Desk](https://lumi010.github.io/lab/DeadlineDesk/) | Keep track of applications and add deadlines to your calendar. | [Code](https://github.com/Lumi010/deadline-desk) |
 
-## Arcade
+## Development
 
-[Neon Split](lab/neon/) pairs a three-lane arcade race with an inspectable Q-learning rival. Compare checkpoints, replay a track and export training rewards.
+Each directory owns its calculations and interaction code. Shared browser controls live in lab/ui.js. The standalone repositories bundle their own copies of the shared files.
+
+Use Node 24 and run `npm ci` followed by `npm test`. For browser checks install Chromium with `npx playwright-core install chromium` or set CHROME_PATH. Start `python -m http.server 8622 --bind 127.0.0.1` and run `npm run browser` from another terminal.

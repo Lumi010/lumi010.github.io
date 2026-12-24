@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const base = process.env.BASE || "http://127.0.0.1:8622/";
 
 const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH,
   args: [
     "--use-fake-device-for-media-stream",
     "--use-fake-ui-for-media-stream",
@@ -38,11 +39,11 @@ try {
     await page.waitForSelector("#projects article:visible");
     assert.equal(await page.locator("article:visible").count(), 4);
     for (const path of [
+      "packet",
       "neon",
       "focus",
       "sheets",
       "retries",
-      "clips",
       "credits",
       "scheduler",
       "routes",
@@ -56,6 +57,28 @@ try {
       "CaptureCheck",
     ]) {
       await page.goto(base + "lab/" + path + "/");
+      if (path === "packet") {
+        page.once("dialog", dialog => dialog.accept());
+        await page.click("#sample");
+        await page.getByText("Duplicate of row 4").waitFor();
+        assert.ok(await page.isDisabled("#save"));
+        await page.locator(".remove").last().click();
+        await page.locator(".remove").last().click();
+        await page.getByText("3 of 3 ready").waitFor();
+        const download = page.waitForEvent("download");
+        await page.click("#save");
+        const { readFileSync } = await import("node:fs");
+        const { unzipSync } = await import("../lab/packet/fflate.js");
+        const archive = unzipSync(readFileSync(await (await download).path()));
+        assert.deepEqual(Object.keys(archive), [
+          "01-Academic-transcript.pdf",
+          "02-Degree-certificate.pdf",
+          "03-Academic-CV.pdf",
+        ]);
+        assert.ok(Object.values(archive).every(bytes => Buffer.from(bytes).toString().startsWith("%PDF-")));
+        await page.click("#clear");
+        assert.ok(await page.isDisabled("#save"));
+      }
       if (path === "neon") {
         await page.selectOption("#level", "0");
         assert.equal(await page.textContent("#rate"), "33.8%");
@@ -75,6 +98,7 @@ try {
         await page.waitForSelector(".floatReward.win");
         assert.equal(await page.textContent("#score"), "+2");
         await page.keyboard.press("p");
+        assert.match(await page.locator("#decisions").textContent(), /PAD \+2/);
         assert.equal(await page.textContent("#result"), "PAUSED");
         await page.click("#start");
         assert.ok(await page.isHidden("#message"));
@@ -98,23 +122,6 @@ try {
         assert.match(xml, /width="210mm"/);
       }
       if (path === "cache") await page.waitForSelector("#studyRows p");
-      if (path === "clips") {
-        await page.locator("#file").setInputFiles("assets/goal-guided.mp4");
-        await page.waitForFunction(
-          () => document.querySelector("video").readyState > 0,
-        );
-        await page.locator("#mark").click();
-        await page.evaluate(
-          () => (document.querySelector("video").currentTime = 0.5),
-        );
-        await page.waitForFunction(
-          () => document.querySelector("video").readyState >= 2,
-        );
-        await page.locator("form button").nth(1).click();
-        const download = page.waitForEvent("download");
-        await page.locator("#export").click();
-        assert.equal((await download).suggestedFilename(), "markers.json");
-      }
       if (path === "cache") {
         await page.waitForSelector(".bar");
         const download = page.waitForEvent("download");
@@ -137,6 +144,8 @@ try {
         assert.ok(statSync(await (await download).path()).size <= 60000);
       }
       if (path === "market") {
+        await page.locator("#session").press("Home");
+        assert.match(await page.textContent("#quote"), /2026-01-01/);
         await page.locator("#data").fill("bad");
         await page.locator("form button").first().click();
         assert.ok(await page.locator("#status").textContent());

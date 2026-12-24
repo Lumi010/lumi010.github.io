@@ -1,32 +1,9 @@
+import { plotSessions } from "./chart.js";
 import { get, metrics, form, download } from "../ui.js";
 import { analyze } from "./model.js";
 const run = form(() => {
   const { rows, start, end } = analyze(get("data").value);
-  const values = rows.map((r) => r.close);
-  const low = Math.min(...values),
-    span = Math.max(...values) - low || 1;
-  const volume = Math.max(1, ...rows.map((r) => r.volume));
-  const ctx = document.querySelector("canvas").getContext("2d");
-  const step = 880 / (rows.length - 1);
-  ctx.clearRect(0, 0, 960, 440);
-  ctx.fillStyle = "#f4a84a44";
-  ctx.fillRect(40 + start * step, 0, (end - start) * step, 440);
-  ctx.fillStyle = "#a7cfe6";
-  rows.forEach((r, i) =>
-    ctx.fillRect(
-      40 + i * step,
-      410,
-      Math.max(1, 0.65 * step),
-      (-r.volume / volume) * 90,
-    ),
-  );
-  ctx.beginPath();
-  ctx.strokeStyle = "#6de9b7";
-  ctx.lineWidth = 3;
-  rows.forEach((r, i) =>
-    ctx.lineTo(40 + i * step, 280 - (245 * (r.close - low)) / span),
-  );
-  ctx.stroke();
+  plotSessions(rows, start, end);
   const last = rows.at(-1);
   metrics({
     "Price change": (100 * (last.close / rows[0].close - 1)).toFixed(2) + "%",

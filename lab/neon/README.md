@@ -1,8 +1,10 @@
 # Neon Split
 
-[Play the game](https://lumi010.github.io/lab/neon/)
+[Open the demo](https://lumi010.github.io/lab/neon/) · [Portfolio](https://lumi010.github.io/)
 
-Drive the lime car. A/D or the arrows select lanes. Three blue pads fill nitro. Space spends the charge, and P pauses. Touch controls work on phones. A rematch reuses the same gate sequence. Race again shuffles it.
+Race a learning rival through 32 gates. Give it 50 practice runs and try again. Train for 50 runs and replay the same course. Open the decision history to compare estimated returns with immediate rewards.
+
+![Neon Split in the browser](demo.jpg)
 
 ## Why train a rival?
 
@@ -21,3 +23,8 @@ The greedy policy sees 64 held-out tracks from seed 93478, with random tie-break
 | 250 | 82.3% | 0% |
 
 The race uses automatic throttle. The agent chooses once per gate and spends full nitro automatically. A human can cross multiple lanes and time nitro manually. The two cars can overlap and never block each other. This is an arcade challenge. The evaluation tests the learned lane policy alone.
+
+
+## Run locally
+
+Serve this directory with `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. Run `node --test` with Node 24 for automated checks.

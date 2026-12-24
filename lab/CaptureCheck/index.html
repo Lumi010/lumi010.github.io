@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Capture Check</title><meta name="description" content="Review WAV recording quality before submitting a batch.">
-<link rel="stylesheet" href="./style.css"><script type="module" src="./src/app.js"></script></head>
-<body><header><div class="wrap bar"><a href="./" class="brand"><span class="mark" aria-hidden="true">≋</span> Capture Check</a><span>WAV quality review</span></div></header><main class="wrap">
+<link rel="stylesheet" href="./style.css"><script type="module" src="./src/app.js"></script>  <link rel="icon" href="icon.svg" />
+  </head>
+<body><header><div class="wrap bar"><a href="./" class="brand"><img src="icon.svg" width="32" height="32" alt=""> Capture Check</a><span>WAV quality review</span></div></header><main class="wrap">
 <section class="intro"><h1>Check a batch before<br>you send it.</h1><p>Measure clipping, low-level sections and format against your recording brief. Files stay in this browser.</p></section>
 <div class="layout"><aside><form id="rules"><h2>Recording rules</h2>
 <div class="pair"><label>Min seconds<input name="minSeconds" type="number" min="0" max="3600" value="2" required></label><label>Max seconds<input name="maxSeconds" type="number" min="1" max="3600" value="90" required></label></div>
@@ -17,4 +18,4 @@
 <p id="notice" role="status"></p><div id="summary" class="summary"></div>
 <div id="results" class="results"></div>
 <div class="bottom"><button id="export" type="button" disabled>Download CSV</button><button id="reset" type="button" disabled>Clear batch</button></div></section></div>
-<footer>Threshold checks flag files for review. Listen to the audio and follow the job’s brief before submission.</footer></main></body></html>
+<footer>Threshold checks flag files for review. Listen to the audio and follow the job’s brief before submission.</footer><footer style="padding:24px 0"><a href="../../">Portfolio</a> · <a href="https://github.com/Lumi010/capture-check">Source code</a></footer></main></body></html>
