@@ -40,7 +40,6 @@ try {
       "market",
       "gig",
       "mic",
-      "beacon",
       "DeadlineDesk",
       "CaptureCheck",
     ]) {
