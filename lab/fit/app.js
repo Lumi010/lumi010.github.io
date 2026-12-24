@@ -1,3 +1,4 @@
+import { fitQuality } from "./quality.js";
 import { form, get, number, metrics, download } from "../ui.js";
 let preview;
 function clear() {
@@ -27,20 +28,13 @@ form(async () => {
       ctx.fillStyle = "white";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      let low = 45,
-        high = 96,
-        best;
-      while (low <= high) {
-        const quality = Math.floor((low + high) / 2);
-        const blob = await new Promise((resolve) =>
-          canvas.toBlob(resolve, "image/jpeg", quality / 100),
-        );
-        if (!blob) throw Error("Could not encode this image.");
-        if (blob.size <= limit) {
-          best = blob;
-          low = quality + 1;
-        } else high = quality - 1;
-      }
+      const best = await fitQuality(
+        limit,
+        (quality) =>
+          new Promise((resolve) =>
+            canvas.toBlob(resolve, "image/jpeg", quality),
+          ),
+      );
       if (best) {
         preview = URL.createObjectURL(best);
         get("preview").src = preview;

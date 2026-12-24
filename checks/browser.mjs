@@ -16,16 +16,27 @@ try {
     page.setDefaultTimeout(12000);
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
-    await page.waitForSelector("article canvas");
+    await page.waitForSelector("#projects article:visible");
 
+    assert.equal(await page.locator("article").count(), 20);
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.getByRole("button", { name: "Games", exact: true }).click();
+    assert.equal(
+      await page.locator("article:visible a").getAttribute("href"),
+      "lab/neon/",
+    );
     await page.getByRole("button", { name: "Research", exact: true }).click();
-    assert.equal(await page.locator("article").count(), 4);
+    assert.equal(await page.locator("article:visible").count(), 4);
     await page.locator("#query").fill("cache");
-    assert.equal(await page.locator("article").count(), 1);
+    assert.equal(await page.locator("article:visible").count(), 1);
     await page.locator("#query").clear();
     await page.reload();
-    await page.waitForSelector("article canvas");
-    assert.equal(await page.locator("article").count(), 4);
+    await page.waitForSelector("#projects article:visible");
+    assert.equal(await page.locator("article:visible").count(), 4);
     for (const path of [
       "neon",
       "focus",
@@ -55,6 +66,10 @@ try {
         await page.selectOption("#level", "0");
         await page.click("#train");
         assert.equal(await page.textContent("#runs"), "50");
+        assert.match(
+          await page.textContent("#progressNote"),
+          /more pads per race/,
+        );
         await page.click("#start");
         await page.click("#right");
         await page.waitForSelector(".floatReward.win");

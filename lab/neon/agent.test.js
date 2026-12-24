@@ -1,14 +1,7 @@
+import { driver, advance, boost } from "./race.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  advance,
-  boost,
-  driver,
-  evaluate,
-  train,
-  course,
-  randomSource,
-} from "./agent.js";
+import { evaluate, train, course, randomSource } from "./agent.js";
 test("trained policy beats random on fixed unseen courses", () => {
   const baseline = evaluate(train(0).table);
   const trained = evaluate(train(250).table);

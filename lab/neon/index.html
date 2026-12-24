@@ -77,8 +77,8 @@
         </section>
         <aside>
           <div class="panelTitle">
-            <h3>Rival lab</h3>
-            <span id="state">Q-LEARNING</span>
+            <h3>Train your rival</h3>
+            <span id="state">AI</span>
           </div>
           <label for="level">Opponent</label
           ><select id="level">
@@ -102,9 +102,10 @@
             aria-label="Rolling average reward during training"
           ></svg>
           <p id="caption"></p>
+          <p role="status" id="progressNote"></p>
           <button id="train">Train 50 more races</button>
           <div class="panelTitle">
-            <h3>AI decisions</h3>
+            <h3>Next move</h3>
             <span id="action">WAITING</span>
           </div>
           <div id="values"></div>
@@ -112,15 +113,19 @@
           <details>
             <summary>How does it learn?</summary>
             <p>
-              Training changes the policy between races. Floating numbers and
-              the 32 gate markers show rewards earned by that policy during a
-              race. The first car to finish wins. The agent observes its lane
-              and the next pad and barrier. It tries left, stay or right,
-              earning +2 for a pad, −3 for a barrier and 0 for clear road. It
-              updates Q-values with learning rate 0.16, discount 0.8 and
-              decreasing exploration. Races use the greedy policy. The AI moves
-              once per gate and spends full nitro automatically. The player can
-              move freely.
+              Each gate gives the rival +2 for a blue pad, −3 for a barrier or 0
+              for a clear lane. First across the line wins, even if the other
+              car earns more points.
+            </p>
+            <p>
+              During practice the rival tries moving left, staying put or moving
+              right. It remembers how each choice paid off for that lane and
+              gate layout. During a race it picks a top-scoring move once per
+              gate and uses nitro when full. You can steer freely.
+            </p>
+            <p>
+              I used Q-learning with a learning rate of 0.16, a discount of 0.8
+              and less exploration as practice goes on.
             </p>
             <p>
               Pad hit rate uses 64 separate seeded test races. The chart shows

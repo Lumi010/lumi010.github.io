@@ -3,74 +3,285 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Muhammad Momin • Projects</title>
+    <meta property="og:title" content="Muhammad Momin • Projects" />
     <meta
       property="og:image"
       content="https://lumi010.github.io/assets/preview.jpg"
     />
-    <meta
-      property="og:title"
-      content="Muhammad Momin — Engineering Portfolio"
-    />
-    <meta
-      property="og:description"
-      content="Interactive systems research, applied machine learning and practical browser tools."
-    />
     <meta property="og:url" content="https://lumi010.github.io/" />
-    <title>Muhammad Momin — Computer Systems Engineering</title>
     <meta
       name="description"
-      content="Muhammad Momin's engineering portfolio. Interactive experiments in memory systems, applied ML, automation and personal tools."
+      content="My computer systems projects, from flying a simulated drone in crosswinds to building a racing game with a learning rival."
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="assets/home.css" />
+    <script type="module" src="assets/home.js"></script>
   </head>
   <body>
     <header>
-      <a class="identity" href="./"><b>MM</b> Muhammad Momin</a>
+      <a href="./" class="brand"
+        ><img src="assets/mark.svg" alt="" width="32" height="32" /> Muhammad
+        Momin</a
+      >
       <nav>
         <a href="#work">Projects</a
         ><a href="research/drone-navigation/">Research</a><a href="cv/">CV ↗</a>
       </nav>
     </header>
     <main>
-      <section class="hero">
-        <div class="copy">
-          <small>Computer Systems Engineering</small>
-          <h1>Muhammad<br />Momin<span>.</span></h1>
+      <section class="intro">
+        <div>
+          <h1>Hi, I’m <em>Momin.</em></h1>
           <p>
-            I build software that makes systems easier to understand, from
-            memory caches to drones navigating in wind.
+            I studied Computer Systems Engineering at MUET in Jamshoro. I like
+            building things I can test for myself, from a drone simulator to a
+            little tool that tells me how long my backup battery will last.
           </p>
-          <div class="links">
-            <a class="primary" href="#work">Explore projects ↓</a
-            ><a href="https://github.com/Lumi010">GitHub ↗</a
+          <nav>
+            <a href="https://github.com/Lumi010">GitHub ↗</a
             ><a href="https://www.linkedin.com/in/muhammad-momin-52654527a/"
               >LinkedIn ↗</a
-            >
-          </div>
+            ><a href="mailto:imominsial11@gmail.com">Email me ↗</a>
+          </nav>
         </div>
-        <canvas id="field" width="960" height="900" aria-hidden="true"></canvas>
+        <a class="print" href="lab/neon/"
+          ><img src="assets/neon.jpg" alt="Neon Split racing game" />Think you
+          can beat my AI? ↗</a
+        >
       </section>
       <section id="work">
-        <div class="heading">
-          <h2>Selected work</h2>
-          <div id="filters" aria-label="Filter projects"></div>
-        </div>
-        <div class="search">
+        <div class="toolbar">
+          <h2>Projects</h2>
+          <nav id="filters" aria-label="Project type">
+            <button>All</button><button>Games</button><button>Research</button
+            ><button>Systems</button><button>Tools</button>
+          </nav>
           <input
             id="query"
             type="search"
+            aria-label="Search projects"
             placeholder="Search projects"
-            aria-label="Search by project or keyword"
-          /><output id="count" aria-live="polite"></output>
+          />
         </div>
-        <div id="projects"></div>
+        <div id="projects">
+          <article data-category="Research" class="feature">
+            <a href="research/drone-navigation/"
+              ><video
+                src="assets/sensor-guided.mp4"
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="Flight simulation"
+              ></video
+              ><small>Research</small>
+              <h3>Drone navigation <span>↗</span></h3>
+              <p>
+                Can a simulated drone find a gap in a wall when the wind picks
+                up? I tested two ways of guiding it.
+              </p></a
+            >
+          </article>
+          <article data-category="Research" class="feature">
+            <a href="https://lumi010.github.io/rl-gridworld/"
+              ><img loading="lazy" src="assets/gridworld.png" alt="" /><small
+                >Research</small
+              >
+              <h3>GridWorld Reward Lab <span>↗</span></h3>
+              <p>
+                Build a maze, change the penalty for a hazard and watch two
+                agents choose their routes.
+              </p></a
+            >
+          </article>
+          <article data-category="Systems" class="feature">
+            <a href="https://github.com/Lumi010/delivery-desk"
+              ><img
+                loading="lazy"
+                src="assets/delivery-desk.png"
+                alt=""
+              /><small>Systems</small>
+              <h3>Delivery Desk <span>↗</span></h3>
+              <p>
+                A Python service that keeps track of failed webhooks and tries
+                again when the receiving server is back.
+              </p></a
+            >
+          </article>
+          <article data-category="Games">
+            <a href="lab/neon/"
+              ><small>Games</small>
+              <h3>Neon Split <span>↗</span></h3>
+              <p>
+                Race a learning rival through 32 gates. Give it 50 practice runs
+                and try again.
+              </p></a
+            >
+          </article>
+          <article data-category="Systems">
+            <a href="https://lumi010.github.io/loadshift/"
+              ><small>Systems</small>
+              <h3>LoadShift <span>↗</span></h3>
+              <p>
+                Plan when to run household appliances within a power budget.
+              </p></a
+            >
+          </article>
+          <article data-category="Research">
+            <a href="lab/routes/"
+              ><small>Research</small>
+              <h3>Route Lab <span>↗</span></h3>
+              <p>
+                Draw a map and see why three search methods take different
+                paths.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/backup/"
+              ><small>Tools</small>
+              <h3>Backup Clock <span>↗</span></h3>
+              <p>
+                Find out how long the lights and fans can stay on during a power
+                cut.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/CaptureCheck/"
+              ><small>Tools</small>
+              <h3>Capture Check <span>↗</span></h3>
+              <p>
+                Check a batch of WAV recordings against a client’s requirements.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/clips/"
+              ><small>Tools</small>
+              <h3>Clip Log <span>↗</span></h3>
+              <p>
+                Mark highlights and audio issues in gameplay footage as you
+                watch.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/mic/"
+              ><small>Tools</small>
+              <h3>Room Tone <span>↗</span></h3>
+              <p>
+                Test your microphone for background noise and clipping before
+                recording.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/gig/"
+              ><small>Tools</small>
+              <h3>Gig Gauge <span>↗</span></h3>
+              <p>
+                See what a recording gig pays per hour after setup, fees and
+                rejected clips.
+              </p></a
+            >
+          </article>
+          <article data-category="Research">
+            <a href="lab/cache/"
+              ><small>Research</small>
+              <h3>Cache Bench <span>↗</span></h3>
+              <p>
+                Replay the same requests with three cache policies and compare
+                hit rates.
+              </p></a
+            >
+          </article>
+          <article data-category="Systems">
+            <a href="lab/scheduler/"
+              ><small>Systems</small>
+              <h3>CPU Timeline <span>↗</span></h3>
+              <p>
+                See how long a short task waits behind a long one under three
+                scheduling rules.
+              </p></a
+            >
+          </article>
+          <article data-category="Systems">
+            <a href="lab/retries/"
+              ><small>Systems</small>
+              <h3>Retry Storm <span>↗</span></h3>
+              <p>
+                What happens when thousands of clients reconnect at the same
+                time?
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/market/"
+              ><small>Tools</small>
+              <h3>Session Lens <span>↗</span></h3>
+              <p>
+                Load daily stock prices and check trading volume during the
+                biggest drop.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/credits/"
+              ><small>Tools</small>
+              <h3>Credit Ledger <span>↗</span></h3>
+              <p>
+                Match courses to admission requirements without counting credits
+                twice.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/DeadlineDesk/"
+              ><small>Tools</small>
+              <h3>Deadline Desk <span>↗</span></h3>
+              <p>
+                Keep track of applications and add deadlines to your calendar.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/focus/"
+              ><small>Tools</small>
+              <h3>Focus Check <span>↗</span></h3>
+              <p>
+                Compare two photos of a document for blur and uneven lighting.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/fit/"
+              ><small>Tools</small>
+              <h3>Upload Fit <span>↗</span></h3>
+              <p>
+                Shrink a photo to fit a form’s file limit without sending it to
+                a server.
+              </p></a
+            >
+          </article>
+          <article data-category="Tools">
+            <a href="lab/sheets/"
+              ><small>Tools</small>
+              <h3>Sheet Press <span>↗</span></h3>
+              <p>
+                Fit more labels on a sheet of paper and save a print file.
+              </p></a
+            >
+          </article>
+        </div>
+        <p id="empty" role="status" hidden>
+          No matches. Try another term or choose All.
+        </p>
       </section>
     </main>
     <footer>
-      <a href="mailto:imominsial11@gmail.com">Email me ↗</a
+      <a href="mailto:imominsial11@gmail.com">imominsial11@gmail.com</a
       ><a href="#">Back to top ↑</a>
     </footer>
-    <script type="module" src="assets/home.js"></script>
   </body>
 </html>

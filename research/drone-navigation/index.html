@@ -18,12 +18,12 @@
     <header class="case-hero">
       <p class="eyebrow">Independent final-year project · Muhammad Momin</p>
       <h1>When does sensor guidance help a drone navigate?</h1>
-      <p>I used PyBullet to compare how two PPO training rules shaped a quadcopter’s route in wind. Clearance guidance helped at wall openings. Direct goal guidance performed better on open courses.</p>
+      <p>I trained a simulated drone to fly in wind. Should it aim straight at the goal or look for room to pass? In my tests, looking for space helped it get through gaps in walls. On open courses, aiming at the goal worked better.</p>
       <div class="links"><a class="button" href="#results">See the results</a><a href="https://github.com/Lumi010/hierarchical-drone-rl">Project repository</a></div>
     </header>
 
     <section class="study-section" aria-labelledby="demo-heading">
-      <h2 id="demo-heading">Same opening, two trained policies</h2>
+      <h2 id="demo-heading">Two flights through the same gap</h2>
       <p>Both flights used the same layout, controller, matched training seed, and 15-knot Dryden W20 reference case. These are selected replays. Times are measured in the simulation.</p>
       <div class="video-pair">
         <figure><video controls playsinline preload="metadata" aria-label="Goal-guided PPO wall opening replay"><source src="../../assets/goal-guided.mp4" type="video/mp4"><a href="../../assets/goal-guided.mp4">Download goal-guided replay</a></video><figcaption><strong>Goal-guided PPO</strong><span>Obstacle contact at 1.36 s</span></figcaption></figure>

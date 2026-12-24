@@ -1,6 +1,6 @@
+import { db, levels } from "./levels.js";
 import { get, form, metrics } from "../ui.js";
 const ctx = document.querySelector("canvas").getContext("2d");
-const db = (power) => 10 * Math.log10(Math.max(power, 1e-10));
 function render(samples) {
   ctx.clearRect(0, 0, 900, 320);
   samples.forEach(({ power, peak }, i) => {
@@ -8,11 +8,7 @@ function render(samples) {
     ctx.fillRect(i * 9, 320, 7, -Math.max(2, 310 + db(power) * 4));
   });
   if (samples.length !== 100) return;
-  const rms = (group) =>
-    db(group.reduce((sum, s) => sum + s.power, 0) / group.length);
-  const quiet = rms(samples.slice(0, 30)),
-    speech = rms(samples.slice(30));
-  const clipped = samples.filter((s) => s.peak >= 0.99).length;
+  const { quiet, speech, clipped } = levels(samples);
   metrics({
     "Room dBFS": quiet.toFixed(1),
     "Speech dBFS": speech.toFixed(1),
