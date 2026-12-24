@@ -347,3 +347,163 @@ summary {
     font-size: 14px;
   }
 }
+#rewards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.win {
+  color: #83ffcb;
+}
+.loss {
+  color: #ff627b;
+}
+.neutral {
+  color: #dedbea;
+}
+.floatReward {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font: italic 1000 clamp(24px, 3.4vw, 48px)/1 system-ui;
+  letter-spacing: -0.06em;
+  animation: reward 0.78s ease-out forwards;
+  filter: drop-shadow(0 3px 1px #100627);
+  text-shadow: 0 0 12px currentColor;
+  -webkit-text-stroke: 1px #160e2d;
+}
+.floatReward span {
+  font: 900 clamp(10px, 1.1vw, 14px)/1.2 monospace;
+  background: #120a2dec;
+  color: white;
+  border-left: 3px solid currentColor;
+  border-radius: 4px;
+  padding: 4px 6px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+.floatReward.neutral {
+  font-size: clamp(17px, 2vw, 28px);
+  text-shadow: none;
+}
+@keyframes reward {
+  0% {
+    transform: translate(-50%, -30%) scale(0.65);
+    opacity: 0;
+  }
+  14% {
+    transform: translate(-50%, -80%) scale(1.22);
+    opacity: 1;
+  }
+  42% {
+    transform: translate(-50%, -110%) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -170%);
+    opacity: 0;
+  }
+}
+.rewardRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font:
+    bold 13px Consolas,
+    monospace;
+  margin: 14px 0 0;
+}
+.rewardRow b {
+  font-size: 18px;
+  color: var(--pink);
+}
+#trail {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+}
+#trail i {
+  flex: 1;
+  height: 11px;
+  border-radius: 2px;
+  background: #373348;
+}
+#trail i[class] {
+  background: currentColor;
+}
+#lastGate {
+  width: 75px;
+  text-align: right;
+}
+.progress {
+  margin-top: 10px;
+}
+#comparison {
+  font:
+    14px/1.65 Consolas,
+    monospace;
+  color: #bdb8cf;
+  margin-top: 14px;
+}
+#comparison:before {
+  content: attr(data-label);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--blue);
+  letter-spacing: 0.08em;
+}
+#comparison > div {
+  display: flex;
+  justify-content: space-between;
+}
+#curve polyline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: trace 1s ease-out;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (max-width: 600px) {
+  .rewardRow {
+    font-size: 11px;
+    gap: 7px;
+  }
+  #trail {
+    gap: 1px;
+  }
+  #lastGate {
+    width: 50px;
+  }
+  .rewardRow b {
+    font-size: 15px;
+  }
+  #trail i {
+    height: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floatReward {
+    animation-name: fadeReward;
+    transform: translate(-50%, -90%);
+  }
+  #curve polyline {
+    animation: none;
+  }
+}
+@keyframes fadeReward {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

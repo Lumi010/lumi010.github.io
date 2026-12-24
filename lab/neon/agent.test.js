@@ -29,3 +29,19 @@ test("charge consumed once and impacts cancel nitro", () => {
   assert.equal(car.nitro, 0);
   assert.equal(car.passed, 1);
 });
+test("a gate scores only once, including penalties and clear lanes", () => {
+  const car = driver();
+  const track = [
+    { pad: 1, block: 2 },
+    { pad: 0, block: 1 },
+    { pad: 0, block: 2 },
+  ];
+  for (const [index, total] of [2, -1, -1].entries()) {
+    car.distance = index + 0.999;
+    advance(car, 0.01, track);
+    advance(car, 0.01, track);
+    assert.equal(car.score, total);
+  }
+  assert.equal(car.crashes, 1);
+  assert.equal(car.hits, 1);
+});

@@ -3,7 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta property="og:image" content="https://lumi010.github.io/assets/neon.jpg"><title>Neon Split · Q-learning arcade racer</title>
+    <meta
+      property="og:image"
+      content="https://lumi010.github.io/assets/neon.jpg"
+    />
+    <title>Neon Split · Q-learning arcade racer</title>
     <meta
       name="description"
       content="Race a learning rival across a neon coastal highway. Three lanes, 32 gates, one finish."
@@ -35,6 +39,7 @@
               <div><small>TIME</small><strong id="time">0.00</strong></div>
               <div><small>POSITION</small><strong id="rank">—</strong></div>
             </div>
+            <div id="rewards" aria-hidden="true"></div>
             <div class="message" id="message">
               <span id="badge">SUNSET HIGHWAY</span>
               <h2 id="result">BEAT THE AI</h2>
@@ -45,6 +50,11 @@
             </div>
             <button hidden id="pause" aria-label="Pause">Ⅱ</button>
             <div id="flash"></div>
+          </div>
+          <div class="rewardRow">
+            <span>AI REWARD <b id="score">0</b></span>
+            <div id="trail" aria-label="AI reward history"></div>
+            <span id="lastGate">READY</span>
           </div>
           <div class="progress">
             <div id="playerBar"></div>
@@ -81,6 +91,10 @@
             <div><small>TRAINING RUNS</small><strong id="runs">15</strong></div>
             <div><small>PAD HIT RATE</small><strong id="rate">—</strong></div>
           </div>
+          <div id="comparison">
+            <div><span>Pad hits</span><span id="pads"></span></div>
+            <div><span>Crashes</span><span id="blocks"></span></div>
+          </div>
           <svg
             id="curve"
             viewBox="0 0 280 84"
@@ -98,12 +112,15 @@
           <details>
             <summary>How does it learn?</summary>
             <p>
-              The agent observes its lane and the next pad and barrier. It tries
-              left, stay or right, earning +2 for a pad, −3 for a barrier and 0
-              for clear road. It updates Q-values with learning rate 0.16,
-              discount 0.8 and decreasing exploration. Races use the greedy
-              policy. The AI moves once per gate and spends full nitro
-              automatically. The player can move freely.
+              Training changes the policy between races. Floating numbers and
+              the 32 gate markers show rewards earned by that policy during a
+              race. The first car to finish wins. The agent observes its lane
+              and the next pad and barrier. It tries left, stay or right,
+              earning +2 for a pad, −3 for a barrier and 0 for clear road. It
+              updates Q-values with learning rate 0.16, discount 0.8 and
+              decreasing exploration. Races use the greedy policy. The AI moves
+              once per gate and spends full nitro automatically. The player can
+              move freely.
             </p>
             <p>
               Pad hit rate uses 64 separate seeded test races. The chart shows
@@ -118,4 +135,3 @@
     <script type="module" src="game.js"></script>
   </body>
 </html>
-

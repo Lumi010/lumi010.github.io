@@ -48,10 +48,17 @@ try {
       if (path === "neon") {
         await page.selectOption("#level", "0");
         assert.equal(await page.textContent("#rate"), "33.8%");
+        await page.click("#start");
+        await page.waitForSelector(".floatReward.loss");
+        assert.match(await page.textContent(".floatReward.loss"), /−3/);
+        await page.reload();
+        await page.selectOption("#level", "0");
         await page.click("#train");
         assert.equal(await page.textContent("#runs"), "50");
         await page.click("#start");
         await page.click("#right");
+        await page.waitForSelector(".floatReward.win");
+        assert.equal(await page.textContent("#score"), "+2");
         await page.keyboard.press("p");
         assert.equal(await page.textContent("#result"), "PAUSED");
         await page.click("#start");

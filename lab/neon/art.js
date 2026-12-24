@@ -276,6 +276,7 @@ export function draw(player, ai, track, clock) {
       },
     });
   }
+  let rivalPoint = null;
   const lead = ai.distance - d;
   if (lead > -0.12 && lead < 6) {
     const t = project(Math.max(0.04, lead));
@@ -291,6 +292,7 @@ export function draw(player, ai, track, clock) {
               Math.max(0, 1 - Math.abs(lead) * 3);
         c.globalAlpha =
           Math.abs(player.x - ai.x) < 0.6 && lead < 0.6 ? 0.48 : 1;
+        rivalPoint = { x, y: y - 53 * t };
         car(x, y, t * 0.94, true, ai.nitro > 0);
         c.globalAlpha = 1;
         c.fillStyle = "#ff9bd5";
@@ -309,4 +311,5 @@ export function draw(player, ai, track, clock) {
     player.nitro > 0,
   );
   if (player.slow > 0) box(0, 0, 640, 360, "#ff16411c");
+  return rivalPoint;
 }

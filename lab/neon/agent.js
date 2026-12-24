@@ -76,6 +76,8 @@ export function driver() {
     nitro: 0,
     passed: 0,
     hits: 0,
+    score: 0,
+    crashes: 0,
   };
 }
 export function advance(car, dt, gates) {
@@ -88,12 +90,14 @@ export function advance(car, dt, gates) {
     car[timer] = Math.max(0, car[timer] - dt);
   if (car.passed < length && car.distance >= car.passed + 1) {
     const result = reward(Math.round(car.x), gates[car.passed++]);
+    car.score += result;
     if (result === 2) {
       car.hits++;
       car.charge = Math.min(3, car.charge + 1);
       car.speed = 0.53;
     }
     if (result === -3) {
+      car.crashes++;
       car.slow = 0.72;
       car.speed = car.nitro = 0;
     }

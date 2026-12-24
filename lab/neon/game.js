@@ -42,11 +42,29 @@ let best = storage.read("best"),
   custom = Math.min(2000, Math.max(0, Math.floor(storage.read("runs"))));
 const level = get("level");
 if (custom) level.value = "custom";
-function prepare() {
+const baseline = evaluate(train(0).table);
+const signed = (value) =>
+  value > 0 ? "+" + value : String(value).replace("-", "−");
+const percent = (value) => (value * 100).toFixed(1) + "%";
+let lastEvaluation = baseline;
+let pending;
+function prepare(previous = baseline) {
+  get("comparison").dataset.label = "Rookie → selected rival";
   const count = level.value === "custom" ? custom : Number(level.value);
   agent = train(count);
   get("runs").textContent = count;
-  get("rate").textContent = (100 * evaluate(agent.table).pads).toFixed(1) + "%";
+  const evaluation = evaluate(agent.table);
+  get("rate").textContent = percent(evaluation.pads);
+  for (const key of ["pads", "blocks"]) {
+    const before = document.createElement("span");
+    before.textContent = percent(previous[key]) + " → ";
+    const after = document.createElement("b");
+    after.textContent = percent(evaluation[key]);
+    const gain = (evaluation[key] - previous[key]) * (key === "pads" ? 1 : -1);
+    after.className = gain > 0 ? "lime" : gain < 0 ? "loss" : "";
+    get(key).replaceChildren(before, after);
+  }
+  lastEvaluation = evaluation;
   const history = agent.history;
   const points = history.map((_, i) => {
     const sample = history.slice(Math.max(i - 9, 0), i + 1);
@@ -54,24 +72,29 @@ function prepare() {
     return (i * 279) / Math.max(1, count - 1) + "," + (80 - (avg + 96) * 0.48);
   });
   get("curve").innerHTML =
-    '<polyline fill="none" stroke="#ddff58" stroke-width="2" points="' +
+    '<polyline pathLength="1" fill="none" stroke="#ddff58" stroke-width="2" points="' +
     points.join(" ") +
     '"/>';
   get("caption").textContent = count
     ? "Mean reward · trailing 10 training races"
     : "Untrained · the rival chooses randomly.";
+  get("train").textContent =
+    count >= 2000
+      ? "Training complete"
+      : "Train " + Math.min(50, 2000 - count) + " more races";
   get("train").disabled = count >= 2000;
   get("export").disabled = !count;
   get("values").textContent = "—";
   get("action").textContent = "WAITING";
   get("feedback").textContent = "Race to see the value of each move.";
 }
-level.onchange = prepare;
+level.onchange = () => prepare();
 get("train").onclick = () => {
   custom = Math.min(2000, agent.history.length + 50);
   storage.save("runs", custom);
   level.value = "custom";
-  prepare();
+  prepare(lastEvaluation);
+  get("comparison").dataset.label = "Before → after training";
 };
 get("export").onclick = () =>
   download(
@@ -86,6 +109,15 @@ function record() {
   get("record").textContent = "BEST  " + (best ? best.toFixed(2) + "s" : "—");
 }
 function reset() {
+  pending = undefined;
+  get("rewards").replaceChildren();
+  get("trail").replaceChildren(
+    ...Array.from({ length }, () => document.createElement("i")),
+  );
+  get("score").textContent = "0";
+  get("lastGate").textContent = "READY";
+  get("lastGate").className = "";
+  get("feedback").textContent = "Race to see the value of each move.";
   track = course(randomSource(seed));
   random = randomSource(seed + 999);
   player = driver();
@@ -110,6 +142,7 @@ function decide() {
   );
 }
 function message(title, subtitle, button) {
+  get("rewards").replaceChildren();
   get("message").hidden = false;
   get("result").textContent = title;
   get("badge").textContent = subtitle;
@@ -154,7 +187,12 @@ function finish() {
   }
   message(
     won ? "YOU WIN" : "AI WINS",
-    time.toFixed(2) + "s · " + player.hits + " PADS · " + ai.hits + " AI PADS",
+    time.toFixed(2) +
+      "s · " +
+      player.hits +
+      " PADS · " +
+      signed(ai.score) +
+      " AI REWARD",
     "Race again ▸",
   );
   get("retry").hidden = false;
@@ -197,6 +235,35 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && phase === "playing") pause();
 });
+function rewardEvent(value, point) {
+  const tone = value > 0 ? "win" : value < 0 ? "loss" : "neutral";
+  const label = value > 0 ? "PAD" : value < 0 ? "HIT" : "CLEAR";
+  const mark = get("trail").children[ai.passed - 1];
+  mark.className = tone;
+  mark.title = "Gate " + ai.passed + " · " + label + " " + signed(value);
+  get("score").textContent = signed(ai.score);
+  const lastGate = get("lastGate");
+  lastGate.className = tone;
+  lastGate.textContent = label + " " + signed(value);
+  get("feedback").textContent =
+    "Pads " +
+    ai.hits +
+    " · Crashes " +
+    ai.crashes +
+    " · Clear " +
+    (ai.passed - ai.hits - ai.crashes);
+  if (phase === "finished") return;
+  const tag = document.createElement("div");
+  tag.className = "floatReward " + tone;
+  tag.style.left =
+    (point ? Math.min(86, Math.max(14, point.x / 6.4)) : 82) + "%";
+  tag.style.top = (point ? Math.max(40, point.y / 3.6) : 65) + "%";
+  const text = document.createElement("span");
+  text.textContent = "AI " + label;
+  tag.append(text, signed(value));
+  tag.addEventListener("animationend", () => tag.remove(), { once: true });
+  get("rewards").append(tag);
+}
 function tick(dt) {
   time += dt;
   notice -= dt;
@@ -208,15 +275,17 @@ function tick(dt) {
   const outcome = advance(ai, dt, track);
   boost(ai);
   if (outcome !== undefined) {
-    get("feedback").textContent =
-      "Last gate · " +
-      (outcome === 2 ? "pad +2" : outcome === -3 ? "barrier −3" : "clear 0");
+    pending = outcome;
     if (ai.passed < length) decide();
   }
   if (player.passed === length || ai.passed === length) finish();
 }
 function render() {
-  draw(player, ai, track, time);
+  const point = draw(player, ai, track, time);
+  if (pending !== undefined) {
+    rewardEvent(pending, point);
+    pending = undefined;
+  }
   const gap = player.distance - ai.distance;
   get("gates").textContent =
     String(player.passed).padStart(2, "0") + " / " + length;
