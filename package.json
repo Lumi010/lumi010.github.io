@@ -5,9 +5,13 @@
   "scripts": {
     "test": "node --test",
     "preview": "node beacon/main.js --preview",
-    "bot": "node beacon/main.js"
+    "bot": "node beacon/main.js",
+    "browser": "node checks/browser.mjs"
   },
   "dependencies": {
     "discord.js": "^14.29.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

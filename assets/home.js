@@ -108,6 +108,15 @@ const work = [
     "#7a371a",
   ],
   [
+    "Focus Check",
+    "Tools",
+    "focus",
+    "Compare two document photos with local edge detection and exposure overlays.",
+    "lines",
+    "#efe1cc",
+    "#345646",
+  ],
+  [
     "Upload Fit",
     "Tools",
     "fit",

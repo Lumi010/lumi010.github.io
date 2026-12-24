@@ -19,3 +19,8 @@ Run `npm test` after installing dependencies. The tests use synthetic inputs and
 - [Retry Storm](lab/retries/) models clients reconnecting after an outage. Change capacity and seed to inspect retry traffic, pending requests and completion time.
 - [Clip Log](lab/clips/) marks intervals in local video and exports an edit list with millisecond timestamps.
 - [Sheet Press](lab/sheets/) enumerates mixed row orientations for printing artwork and exports a self-contained SVG at physical size.
+- [Focus Check](lab/focus/) compares document photos by local contrast and exposure. White backgrounds, grain and framing can influence these measurements.
+
+## Repeat the browser checks
+
+Install Node 24, run `npm ci` and install the matching browser with `npx playwright-core install chromium`. Start `python -m http.server 8622 --bind 127.0.0.1` from this directory in another terminal. Then run `npm run browser`. To use another deployment, set BASE to its full address including the trailing slash. Chromium uses a simulated microphone. The checks use only the included public media fixtures.

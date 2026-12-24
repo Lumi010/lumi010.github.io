@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Focus Check · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/focus"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Focus Check</h1>
+      <p>
+        Compare two captures of the same document. Inspect sharp edges, glare
+        and shadows before choosing the clearer copy.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >First photo<input
+              type="file"
+              id="left"
+              accept="image/jpeg,image/png,image/webp" /></label
+          ><label
+            >Second photo<input
+              type="file"
+              id="right"
+              accept="image/jpeg,image/png,image/webp" /></label
+          ><label
+            >Inspect<select id="layer">
+              <option>Original</option>
+              <option>Edge strength</option>
+              <option>Exposure</option>
+            </select></label
+          ><button>Compare locally</button
+          ><button type="button" id="demo">Load example</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <p id="summary"></p>
+          <div
+            id="comparison"
+            style="
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 245px), 1fr)
+              );
+              gap: 14px;
+            "
+          ></div>
+          <p id="legend"></p>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Both images are resized to the same 900-pixel long edge. Detail is
+              the variance of a four-neighbour Laplacian on grayscale pixels.
+              Red highlights grayscale values at or above 250 and blue marks
+              values below 8. White paper can produce high bright counts. Grain,
+              compression and different framing can raise the detail score.
+              Compare similarly cropped copies visually. This is a local
+              diagnostic and cannot certify document acceptance.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
