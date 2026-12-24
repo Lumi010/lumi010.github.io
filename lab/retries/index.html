@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Retry Storm · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/retries"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Retry Storm</h1>
+      <p>
+        A service goes offline. When it comes back, can it survive all the
+        clients retrying together?
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Clients<input
+              id="clients"
+              type="number"
+              min="1"
+              max="5000"
+              value="500"
+              required /></label
+          ><label
+            >Outage (seconds)<input
+              id="outage"
+              type="number"
+              min="0"
+              max="60"
+              value="6"
+              required /></label
+          ><label
+            >Capacity per second<input
+              id="capacity"
+              type="number"
+              min="1"
+              max="1000"
+              value="35"
+              required /></label
+          ><label
+            >Seed<input
+              id="seed"
+              type="number"
+              min="1"
+              max="999999"
+              value="17"
+              required /></label
+          ><button>Replay outage</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2>Attempts per second</h2>
+          <canvas
+            width="920"
+            height="400"
+            aria-label="Traffic over 121 seconds, starting at recovery countdown"
+          ></canvas>
+          <p>
+            Orange · fixed interval<br />Mint · exponential backoff<br />Blue ·
+            randomized backoff
+          </p>
+          <div id="details"></div>
+          <button id="save">Download traffic CSV</button>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              Each client starts at second zero, then retries until success or a
+              maximum of 12 attempts. Fixed delay is two seconds. Exponential
+              backoff doubles from one second up to 32. Randomized waits sample
+              whole seconds uniformly from 1 to the current exponential bound.
+              Failed requests are dropped when the server is offline or capacity
+              is exhausted. Results count attempts through second 120 and
+              include initial traffic. Clients with unscheduled retries beyond
+              the horizon count as pending. No real network requests are
+              generated.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

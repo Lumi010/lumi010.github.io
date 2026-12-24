@@ -63,6 +63,15 @@ const work = [
     "#623d21",
   ],
   [
+    "Clip Log",
+    "Tools",
+    "clips",
+    "Review local gameplay, mark audio problems or highlights and export a timestamped edit list.",
+    "wave",
+    "#3b293c",
+    "#fdaec7",
+  ],
+  [
     "Room Tone",
     "Tools",
     "mic",
@@ -70,6 +79,15 @@ const work = [
     "wave",
     "#f3d08d",
     "#442e1c",
+  ],
+  [
+    "Retry Storm",
+    "Systems",
+    "retries",
+    "Simulate thousands of clients reconnecting after downtime and see how jitter changes recovery.",
+    "bars",
+    "#202e36",
+    "#f8af72",
   ],
   [
     "Delivery Desk",

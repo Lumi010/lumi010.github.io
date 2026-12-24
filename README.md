@@ -16,3 +16,5 @@ Run `npm test` after installing dependencies. The tests use synthetic inputs and
 - [Route Lab](lab/routes/) compares BFS, Dijkstra and A* on editable weighted maps. Use Copy map link to share a reproducible layout.
 - [CPU Timeline](lab/scheduler/) simulates round robin, shortest job first and first come first served. The export reports per-job response, wait and turnaround.
 - [Credit Ledger](lab/credits/) maps course codes to admissions subject requirements with duplicate detection and a local evidence report.
+- [Retry Storm](lab/retries/) models clients reconnecting after an outage. Change capacity and seed to inspect retry traffic, pending requests and completion time.
+- [Clip Log](lab/clips/) marks intervals in local video and exports an edit list with millisecond timestamps.

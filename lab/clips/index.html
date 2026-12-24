@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clip Log · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/clips"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Clip Log</h1>
+      <p>
+        Review gameplay footage locally. Mark moments and issues, then export a
+        timestamped edit list.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Recording<input id="file" type="file" accept="video/*" /></label
+          ><label
+            >Category<select id="category">
+              <option>Highlight</option>
+              <option>Audio issue</option>
+              <option>Private content</option>
+              <option>Retake</option>
+              <option>Usable segment</option>
+            </select></label
+          ><label>Note<input id="note" maxlength="150" /></label
+          ><button id="mark" type="button">Set start [I]</button
+          ><button>Save through playhead [O]</button
+          ><button type="button" id="export" disabled>
+            Export markers (JSON)
+          </button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            style="
+              background: #122626;
+              border-radius: 12px;
+              width: 100%;
+              margin-top: 16px;
+            "
+          ></video>
+          <p id="hint">
+            Open a video. Press I to mark the start and O to save a segment.
+          </p>
+          <h2>Timeline</h2>
+          <div id="segments"></div>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              The browser reads your video locally. Overlapping intervals count
+              once toward coverage. Export markers before leaving. The JSON
+              contains millisecond timestamps, categories and notes. The video
+              and its file path stay out of the export.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
