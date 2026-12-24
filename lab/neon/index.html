@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta property="og:image" content="https://lumi010.github.io/assets/neon.jpg"><title>Neon Split · Q-learning arcade racer</title>
+    <meta
+      name="description"
+      content="Race a learning rival across a neon coastal highway. Three lanes, 32 gates, one finish."
+    />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../../">← Portfolio</a><b><i>///</i> NEON SPLIT</b
+      ><a href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/neon"
+        >Code ↗</a
+      >
+    </header>
+    <main>
+      <div class="heading">
+        <h1>NEON <em>SPLIT</em></h1>
+        <div id="record">BEST &nbsp; —</div>
+      </div>
+      <div class="layout">
+        <section>
+          <div class="screen">
+            <canvas
+              width="640"
+              height="360"
+              aria-label="Three-lane sunset race. Collect blue chevrons and avoid red barriers."
+            ></canvas>
+            <div class="hud">
+              <div><small>GATES</small><strong id="gates">00 / 32</strong></div>
+              <div><small>TIME</small><strong id="time">0.00</strong></div>
+              <div><small>POSITION</small><strong id="rank">—</strong></div>
+            </div>
+            <div class="message" id="message">
+              <span id="badge">SUNSET HIGHWAY</span>
+              <h2 id="result">BEAT THE AI</h2>
+              <div class="choices">
+                <button id="start">Start race ▸</button
+                ><button id="retry" hidden>Rematch</button>
+              </div>
+            </div>
+            <button hidden id="pause" aria-label="Pause">Ⅱ</button>
+            <div id="flash"></div>
+          </div>
+          <div class="progress">
+            <div id="playerBar"></div>
+            <div id="aiBar"></div>
+          </div>
+          <div class="telemetry">
+            <span class="lime">◆ YOU</span><span id="gap">Ready</span
+            ><span class="pink">AI ◆</span>
+          </div>
+          <div class="controls">
+            <button id="left">← <small>A</small></button
+            ><button id="boost">BOOST <span id="charge">◇◇◇</span></button
+            ><button id="right"><small>D</small> →</button>
+          </div>
+          <p class="guide">
+            Use ← → or A / D to switch lanes. Hit <b>blue arrows</b> for speed,
+            dodge <em>red blocks</em> and press Space at three charges for
+            nitro. P pauses.
+          </p>
+        </section>
+        <aside>
+          <div class="panelTitle">
+            <h3>Rival lab</h3>
+            <span id="state">Q-LEARNING</span>
+          </div>
+          <label for="level">Opponent</label
+          ><select id="level">
+            <option value="0">Rookie · untrained</option>
+            <option selected value="15">Club · 15 races</option>
+            <option value="250">Expert · 250 races</option>
+            <option value="custom">My trained rival</option>
+          </select>
+          <div class="stats">
+            <div><small>TRAINING RUNS</small><strong id="runs">15</strong></div>
+            <div><small>PAD HIT RATE</small><strong id="rate">—</strong></div>
+          </div>
+          <svg
+            id="curve"
+            viewBox="0 0 280 84"
+            role="img"
+            aria-label="Rolling average reward during training"
+          ></svg>
+          <p id="caption"></p>
+          <button id="train">Train 50 more races</button>
+          <div class="panelTitle">
+            <h3>AI decisions</h3>
+            <span id="action">WAITING</span>
+          </div>
+          <div id="values"></div>
+          <p id="feedback">Race to see how the rival scores each move.</p>
+          <details>
+            <summary>How does it learn?</summary>
+            <p>
+              The agent observes its lane and the next pad and barrier. It tries
+              left, stay or right, earning +2 for a pad, −3 for a barrier and 0
+              for clear road. It updates Q-values with learning rate 0.16,
+              discount 0.8 and decreasing exploration. Races use the greedy
+              policy. The AI moves once per gate and spends full nitro
+              automatically. The player can move freely.
+            </p>
+            <p>
+              Pad hit rate uses 64 separate seeded test races. The chart shows
+              the last 10 training runs averaged at each point. Training stays
+              in this browser.
+            </p>
+          </details>
+          <button id="export">Download training CSV ↓</button>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
+

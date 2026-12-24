@@ -27,6 +27,7 @@ try {
     await page.waitForSelector("article canvas");
     assert.equal(await page.locator("article").count(), 4);
     for (const path of [
+      "neon",
       "focus",
       "sheets",
       "retries",
@@ -44,6 +45,18 @@ try {
       "CaptureCheck",
     ]) {
       await page.goto(base + "lab/" + path + "/");
+      if (path === "neon") {
+        await page.selectOption("#level", "0");
+        assert.equal(await page.textContent("#rate"), "33.8%");
+        await page.click("#train");
+        assert.equal(await page.textContent("#runs"), "50");
+        await page.click("#start");
+        await page.click("#right");
+        await page.keyboard.press("p");
+        assert.equal(await page.textContent("#result"), "PAUSED");
+        await page.click("#start");
+        assert.ok(await page.isHidden("#message"));
+      }
       if (path === "focus") {
         await page.locator("#left").setInputFiles("assets/preview.jpg");
         await page.locator("#right").setInputFiles("assets/preview.jpg");

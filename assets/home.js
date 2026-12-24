@@ -1,5 +1,14 @@
 const work = [
   [
+    "Neon Split",
+    "Games",
+    "neon",
+    "Race a Q-learning rival across 32 gates. Train it, inspect its lane decisions and beat your best time.",
+    "neon",
+    "#181522",
+    "#ddff58",
+  ],
+  [
     "Cache Bench",
     "Research",
     "cache",
@@ -243,7 +252,12 @@ function list(group) {
         "</small><h3>" +
         title +
         "<span>↗</span></h3>";
-      draw(link.firstChild, type, bg, ink);
+      if (type === "neon") {
+        const cover = document.createElement("img");
+        cover.alt = "Neon Split sunset highway with two racing cars";
+        cover.src = "assets/neon.jpg";
+        link.firstChild.replaceWith(cover);
+      } else draw(link.firstChild, type, bg, ink);
       const p = document.createElement("p");
       p.textContent = description;
       card.append(link, p);
@@ -251,7 +265,7 @@ function list(group) {
     }),
   );
 }
-for (const category of ["All", "Research", "Systems", "Tools"]) {
+for (const category of ["All", "Games", "Research", "Systems", "Tools"]) {
   const button = document.createElement("button");
   button.textContent = category;
   button.onclick = () => {
@@ -266,7 +280,7 @@ for (const category of ["All", "Research", "Systems", "Tools"]) {
 }
 query.oninput = () => list(selected);
 list(
-  ["Research", "Systems", "Tools"].includes(params.get("category"))
+  ["Games", "Research", "Systems", "Tools"].includes(params.get("category"))
     ? params.get("category")
     : "All",
 );

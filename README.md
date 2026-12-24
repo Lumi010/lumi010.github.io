@@ -23,3 +23,7 @@ Run `npm test` with Node 24 to check the models and published research table.
 ## Repeat the browser checks
 
 Install Node 24, run `npm ci` and install the matching browser with `npx playwright-core install chromium`. Start `python -m http.server 8622 --bind 127.0.0.1` from this directory in another terminal. Then run `npm run browser`. To use another deployment, set BASE to its full address including the trailing slash. Chromium uses a simulated microphone. The checks use only the included public media fixtures.
+
+## Arcade
+
+[Neon Split](lab/neon/) pairs a three-lane arcade race with an inspectable Q-learning rival. Compare checkpoints, replay a track and export training rewards.

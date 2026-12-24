@@ -269,3 +269,14 @@ article a:hover canvas {
     margin-bottom: 16px;
   }
 }
+article img {
+  width: 100%;
+  aspect-ratio: 960/420;
+  object-fit: cover;
+  display: block;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+article img {
+  object-position: center 75%;
+}
