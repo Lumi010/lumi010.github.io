@@ -243,3 +243,29 @@ article a:hover canvas {
     scroll-behavior: auto;
   }
 }
+.search {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.search input {
+  min-width: 0;
+  width: min(300px, 65%);
+  border: 1px solid #bcc5bd;
+  border-radius: 24px;
+  font: inherit;
+  background: transparent;
+  padding: 9px 16px;
+  color: inherit;
+}
+.search output {
+  font-size: 14px;
+  color: #47635b;
+}
+@media (max-width: 600px) {
+  .search {
+    margin-bottom: 16px;
+  }
+}

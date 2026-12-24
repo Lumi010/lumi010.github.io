@@ -99,6 +99,15 @@ const work = [
     "#97cdf5",
   ],
   [
+    "Sheet Press",
+    "Tools",
+    "sheets",
+    "Fit more labels on A4, A3 or Letter paper using mixed orientations. Export a print-size SVG.",
+    "frame",
+    "#f1c78c",
+    "#7a371a",
+  ],
+  [
     "Upload Fit",
     "Tools",
     "fit",
@@ -207,38 +216,60 @@ function draw(canvas, type, bg, ink) {
   }
 }
 const filters = document.querySelector("#filters");
+const params = new URLSearchParams(location.search);
+const query = document.querySelector("#query");
+let selected = "All";
 function list(group) {
+  selected = group;
+  const needle = query.value.trim().toLowerCase();
+  const matches = work.filter(
+    ([title, category, , description]) =>
+      (group === "All" || category === group) &&
+      [title, category, description].join(" ").toLowerCase().includes(needle),
+  );
+  document.querySelector("#count").textContent =
+    matches.length + " of " + work.length + " projects";
   for (const b of filters.children)
     b.setAttribute("aria-pressed", b.textContent === group);
   document.querySelector("#projects").replaceChildren(
-    ...work
-      .filter((row) => group === "All" || row[1] === group)
-      .map(([title, category, path, description, type, bg, ink]) => {
-        const card = document.createElement("article");
-        const link = document.createElement("a");
-        link.href = path.startsWith("https") ? path : "lab/" + path + "/";
-        if (path.startsWith("..")) link.href = "research/drone-navigation/";
-        link.innerHTML =
-          '<canvas width="960" height="420" aria-hidden="true"></canvas><small>' +
-          category +
-          "</small><h3>" +
-          title +
-          "<span>↗</span></h3>";
-        draw(link.firstChild, type, bg, ink);
-        const p = document.createElement("p");
-        p.textContent = description;
-        card.append(link, p);
-        return card;
-      }),
+    ...matches.map(([title, category, path, description, type, bg, ink]) => {
+      const card = document.createElement("article");
+      const link = document.createElement("a");
+      link.href = path.startsWith("https") ? path : "lab/" + path + "/";
+      if (path.startsWith("..")) link.href = "research/drone-navigation/";
+      link.innerHTML =
+        '<canvas width="960" height="420" aria-hidden="true"></canvas><small>' +
+        category +
+        "</small><h3>" +
+        title +
+        "<span>↗</span></h3>";
+      draw(link.firstChild, type, bg, ink);
+      const p = document.createElement("p");
+      p.textContent = description;
+      card.append(link, p);
+      return card;
+    }),
   );
 }
 for (const category of ["All", "Research", "Systems", "Tools"]) {
   const button = document.createElement("button");
   button.textContent = category;
-  button.onclick = () => list(category);
+  button.onclick = () => {
+    const target = new URL(location.href);
+    if (category === "All") target.searchParams.delete("category");
+    else target.searchParams.set("category", category);
+    target.hash = "work";
+    history.replaceState(null, "", target);
+    list(category);
+  };
   filters.append(button);
 }
-list("All");
+query.oninput = () => list(selected);
+list(
+  ["Research", "Systems", "Tools"].includes(params.get("category"))
+    ? params.get("category")
+    : "All",
+);
 const canvas = document.querySelector("#field");
 const ctx = canvas.getContext("2d");
 function terrain(phase) {

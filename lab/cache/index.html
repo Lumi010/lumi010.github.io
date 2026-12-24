@@ -74,6 +74,33 @@
           </details>
         </article>
       </section>
+      <article style="margin-bottom: 32px">
+        <h2>What changed across 2,000 seeds?</h2>
+        <p>
+          With 12 slots and a small group of frequently reused pages, LRU hit
+          82.57% of requests and FIFO hit 71.76%. With uniform requests both hit
+          about 9.37%. The benefit of keeping recently used pages depended on
+          how often the workload returned to them.
+        </p>
+        <label
+          >Compare at this capacity<select id="referenceSize">
+            <option>4</option>
+            <option>8</option>
+            <option selected>12</option>
+            <option>16</option>
+            <option>32</option>
+            <option>64</option>
+          </select></label
+        >
+        <div id="studyRows"></div>
+        <p>
+          <a href="results.csv" download>Download the 2,000-seed results</a> ·
+          <a
+            href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/cache#readme"
+            >Reproduce the study</a
+          >
+        </p>
+      </article>
     </main>
     <script type="module" src="app.js"></script>
   </body>

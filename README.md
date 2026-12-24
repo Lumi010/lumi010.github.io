@@ -18,3 +18,4 @@ Run `npm test` after installing dependencies. The tests use synthetic inputs and
 - [Credit Ledger](lab/credits/) maps course codes to admissions subject requirements with duplicate detection and a local evidence report.
 - [Retry Storm](lab/retries/) models clients reconnecting after an outage. Change capacity and seed to inspect retry traffic, pending requests and completion time.
 - [Clip Log](lab/clips/) marks intervals in local video and exports an edit list with millisecond timestamps.
+- [Sheet Press](lab/sheets/) enumerates mixed row orientations for printing artwork and exports a self-contained SVG at physical size.

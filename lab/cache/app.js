@@ -56,3 +56,47 @@ const run = form(() => {
   worker.postMessage([get("pattern").value, number("seed"), size]);
 });
 run();
+async function loadStudy() {
+  const response = await fetch("results.csv");
+  if (!response.ok) throw Error("Results unavailable");
+  const records = (await response.text())
+    .trim()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => line.split(","));
+  const labels = {
+    local: "Hot working set",
+    uniform: "Uniform",
+    scan: "Sequential",
+    mixed: "Mixed",
+  };
+  function display() {
+    const selected = records.filter(
+      (row) => row[1] === get("referenceSize").value,
+    );
+    get("studyRows").replaceChildren(
+      ...selected.map(([pattern, , , lru, fifo, clock, delta]) => {
+        const p = document.createElement("p");
+        p.textContent =
+          labels[pattern] +
+          " · LRU " +
+          (+lru).toFixed(2) +
+          "% · FIFO " +
+          (+fifo).toFixed(2) +
+          "% · Clock " +
+          (+clock).toFixed(2) +
+          "% · LRU minus FIFO " +
+          (+delta).toFixed(3) +
+          " pp";
+        return p;
+      }),
+    );
+  }
+  get("referenceSize").onchange = display;
+  display();
+}
+loadStudy().catch(
+  () =>
+    (get("studyRows").textContent =
+      "Could not load the comparison. Use the results link below."),
+);

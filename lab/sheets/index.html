@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sheet Press · Muhammad Momin</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../">← Muhammad Momin</a
+        ><a
+          href="https://github.com/Lumi010/lumi010.github.io/tree/main/lab/sheets"
+          >Source code ↗</a
+        >
+      </nav>
+      <h1>Sheet Press</h1>
+      <p>
+        Lay out one design at its actual print size. Compare two orientations
+        and mix rows to fit extra labels on a sheet.
+      </p>
+      <section>
+        <form id="settings">
+          <label
+            >Artwork<input
+              type="file"
+              id="art"
+              accept="image/jpeg,image/png,image/webp" /></label
+          ><label
+            >Paper<select id="paper">
+              <option>A4</option>
+              <option>Letter</option>
+              <option>A3</option>
+            </select></label
+          ><label
+            >Label width (mm)<input
+              id="width"
+              type="number"
+              min="10"
+              max="420"
+              step=".1"
+              value="50"
+              required /></label
+          ><label
+            >Label height (mm)<input
+              id="height"
+              type="number"
+              min="10"
+              max="420"
+              step=".1"
+              value="35"
+              required /></label
+          ><label
+            >Outer margin (mm)<input
+              id="margin"
+              type="number"
+              min="0"
+              max="50"
+              step=".1"
+              value="8"
+              required /></label
+          ><label
+            >Gap (mm)<input
+              id="gap"
+              type="number"
+              min="0"
+              max="20"
+              step=".1"
+              value="3"
+              required /></label
+          ><button>Plan sheet</button>
+          <p id="status" role="alert"></p>
+        </form>
+        <article>
+          <div id="metrics" aria-live="polite"></div>
+          <h2 id="result"></h2>
+          <canvas
+            id="sheet"
+            style="width: min(100%, 440px); display: block; margin: auto"
+          ></canvas>
+          <p>
+            Artwork fits inside each outline. White space preserves its aspect
+            ratio. The sample sheet uses numbered placeholders.
+          </p>
+          <button id="save">Download print sheet (SVG)</button>
+          <p>
+            Print at 100% on the selected paper. Confirm scale with a ruler
+            before a full batch.
+          </p>
+          <details>
+            <summary>How it works</summary>
+            <p>
+              All dimensions use tenths of a millimetre internally. The planner
+              enumerates every feasible mixture of portrait and rotated rows on
+              each axis. It maximizes label count within that row-based family.
+              Arbitrary interlocking packings could fit more. The self-contained
+              SVG reuses one embedded image with physical page dimensions and a
+              thin cut line.
+            </p>
+          </details>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
