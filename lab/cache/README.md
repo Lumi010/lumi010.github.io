@@ -11,7 +11,7 @@ node lab/cache/study.js 2000 > reproduced.csv
 | Workload at 12 slots | LRU hits | FIFO hits | Clock hits | Paired LRU − FIFO |
 | --- | ---: | ---: | ---: | ---: |
 | Hot working set | 82.57% | 71.76% | 78.36% | +10.81 pp |
-| Mixed | 41.40% | 36.47% | 39.37% | +4.93 pp |
+| Mixed | 41.40% | 36.47% | 39.42% | +4.93 pp |
 | Uniform | 9.37% | 9.37% | 9.38% | +0.00056 pp |
 | Sequential | 0% | 0% | 0% | 0 pp |
 
