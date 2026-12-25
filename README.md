@@ -15,7 +15,6 @@
 | Project | Experiment or tool | Repository |
 | --- | --- | --- |
 | [Print Pack](https://lumi010.github.io/print-pack/?sample=portrait) | I made this for my wall art shop. Drop in one master image, check the crops for different frame ratios and package the print files. | [Code](https://github.com/Lumi010/print-pack) |
-| [Product Brief](https://github.com/Lumi010/product-brief) | Should I sell one print or a set? I compare similar listings, fees and ad costs, then save my reasoning in a printable brief. | [Code](https://github.com/Lumi010/product-brief) |
 | [Minecraft Modding](https://lumi010.github.io/minecraft-modding-portfolio/) | Three Fabric mods and a Paper plugin. In Echo Relay, a replay of your last route helps you solve the next puzzle. | [Code](https://github.com/Lumi010/minecraft-modding-portfolio) |
 | [Pulse Arena](https://github.com/Lumi010/pulse-arena) | Play a turn-based duel and see which Q-value changes as the rival learns from each move. | [Code](https://github.com/Lumi010/pulse-arena) |
 | [As-of Docs](https://github.com/Lumi010/asof-docs) | Search a Git repository’s documentation at two points in time and see exactly when an instruction changed. | [Code](https://github.com/Lumi010/asof-docs) |

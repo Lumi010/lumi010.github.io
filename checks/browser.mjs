@@ -19,7 +19,7 @@ try {
     await page.goto(base);
     await page.waitForSelector("#projects article:visible");
 
-    assert.equal(await page.locator("article").count(), 28);
+    assert.equal(await page.locator("article").count(), 27);
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -29,7 +29,8 @@ try {
     assert.equal(await page.locator("article:visible").count(), 3);
     assert.equal(await page.locator('article:visible a[href="lab/neon/"]').count(), 1);
     await page.getByRole("button", { name: "Etsy", exact: true }).click();
-    assert.equal(await page.locator("article:visible").count(), 2);
+    assert.equal(await page.locator("article:visible").count(), 1);
+    assert.match(await page.locator("article:visible h3").innerText(), /Print Pack/);
     assert.equal(await page.locator('a[href="lab/gig/"]').count(), 0);
     await page.getByRole("button", { name: "Research", exact: true }).click();
     assert.equal(await page.locator("article:visible").count(), 4);
