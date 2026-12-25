@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self';connect-src 'none';style-src 'self' 'unsafe-inline'"
+  /><title>Tracefold • Network performance</title
+  ><link rel="icon" href="icon.svg" /><link rel="stylesheet" href="style.css" />
+  <header>
+    <h1><img src="icon.svg" alt="" />Tracefold</h1>
+    <button id="demo">Reset example</button
+    ><button id="base">Load baseline</button><button id="open">Open HAR</button
+    ><input type="file" hidden id="file" accept=".har,.json" />
+  </header>
+  <main>
+    <p id="state" role="status"></p>
+    <div id="summary"></div>
+    <div class="layout">
+      <section>
+        <nav>
+          <button id="waterfall">Waterfall</button
+          ><button id="diff">Compare</button><button id="domains">Hosts</button>
+        </nav>
+        <div class="bar">
+          <input
+            id="search"
+            placeholder="Find host or path"
+            aria-label="Search"
+          /><select id="kind" aria-label="Type">
+            <option value="">All types</option></select
+          ><label><input type="checkbox" id="errors" /> Failed only</label
+          ><select id="sort" aria-label="Order">
+            <option>Start time</option>
+            <option>Slowest</option>
+            <option>Largest</option>
+          </select>
+        </div>
+        <div id="legend"></div>
+        <div id="table"></div>
+        <div class="bar">
+          <button id="prev">←</button><span id="count"></span
+          ><button id="next">→</button>
+        </div>
+      </section>
+      <aside>
+        <div id="detail"></div>
+        <h2>Performance budget</h2>
+        <small>Full current capture, before filters</small>
+        <form id="limits"></form>
+        <button id="report">↓ Summary JSON</button>
+        <button id="policy">↓ Limits</button>
+      </aside>
+    </div>
+    <details>
+      <summary>How to record a trace and read the numbers</summary>
+      <p>
+        Open your browser’s developer tools, select Network, clear the list and
+        reload. Export a sanitized HAR. Use a repeatable run for the baseline
+        and the same conditions for the current capture. Use separate recordings
+        for each page.
+      </p>
+      <p>
+        Only HTTP(S) entries with valid timestamps and durations appear. Span
+        runs from the first start to the last finish. It includes idle time.
+        Body size excludes headers. Compare groups by method, origin and path,
+        ignoring queries. Summed request time includes parallel work. Wait
+        includes network latency. Paths may still contain identifiers, so check
+        before sharing screenshots.
+      </p>
+    </details>
+    <footer>
+      Processed here in your browser ·
+      <a href="https://github.com/Lumi010/tracefold">Source & CLI</a> ·
+      <a href="https://lumi010.github.io/">Muhammad Momin</a>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</html>

@@ -19,7 +19,7 @@ try {
     await page.goto(base);
     await page.waitForSelector("#projects article:visible");
 
-    assert.equal(await page.locator("article").count(), 20);
+    assert.equal(await page.locator("article").count(), 22);
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

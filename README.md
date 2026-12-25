@@ -14,6 +14,8 @@
 
 | Demo | Experiment or tool | Repository |
 | --- | --- | --- |
+| [Frame Ledger](https://lumi010.github.io/lab/frame/) | Label video intervals and audit coverage. | [Code](https://github.com/Lumi010/frame-ledger) |
+| [Tracefold](https://lumi010.github.io/lab/trace/) | Compare HAR recordings and set performance budgets. | [Code](https://github.com/Lumi010/tracefold) |
 | [Packet Check](https://lumi010.github.io/lab/packet/) | Review an application folder and export a ZIP. | [Code](https://github.com/Lumi010/packet-check) |
 | [Neon Split](https://lumi010.github.io/lab/neon/) | Race a learning rival through 32 gates. Give it 50 practice runs and try again. | [Code](https://github.com/Lumi010/neon-split) |
 | [Session Lens](https://lumi010.github.io/lab/market/) | Load daily stock prices and check trading volume during the biggest drop. | [Code](https://github.com/Lumi010/session-lens) |

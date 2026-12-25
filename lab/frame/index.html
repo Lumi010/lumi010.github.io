@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'"
+  /><title>Frame Ledger • Video annotation</title
+  ><link rel="icon" href="icon.svg" /><link rel="stylesheet" href="style.css" />
+  <header>
+    <h1><img src="icon.svg" alt="" /> Frame Ledger</h1>
+    <button id="sample">Drone example</button
+    ><button id="open" class="primary">＋ Open video</button
+    ><input hidden type="file" id="file" accept="video/*" />
+  </header>
+  <main>
+    <div class="bar">
+      <strong id="name">Loading…</strong><span id="state" role="status"></span
+      ><button id="undo">Undo</button><button id="redo">Redo</button>
+    </div>
+    <div class="layout">
+      <section>
+        <video playsinline id="video"></video>
+        <div class="bar">
+          <button id="play">▶ Play</button><output id="time"></output
+          ><button id="loop" aria-pressed="false">Loop range</button
+          ><select id="speed" aria-label="Playback speed">
+            <option>0.25</option>
+            <option>0.5</option>
+            <option selected>1</option>
+            <option>1.5</option>
+            <option>2</option></select
+          >×
+        </div>
+        <div id="tracks"></div>
+        <input
+          id="seek"
+          type="range"
+          aria-label="Seek milliseconds"
+          min="0"
+          value="0"
+        />
+        <form id="editor">
+          <div class="bar">
+            <button type="button" id="markIn">In [I]</button
+            ><input
+              aria-label="Start in seconds"
+              id="start"
+              type="number"
+              min="0"
+              step=".001"
+              required
+            /><button type="button" id="markOut">Out [O]</button
+            ><input
+              aria-label="End in seconds"
+              id="end"
+              type="number"
+              min="0"
+              step=".001"
+              required
+            /><small>seconds</small>
+          </div>
+          <div class="bar">
+            <input
+              id="tag"
+              required
+              maxlength="48"
+              list="labels"
+              placeholder="Event label"
+              aria-label="Event label"
+            /><datalist id="labels"></datalist
+            ><input
+              id="note"
+              maxlength="500"
+              placeholder="Observation (optional)"
+              aria-label="Note"
+            /><button class="primary" id="save">Add interval</button
+            ><button type="button" id="cancel" hidden>Cancel</button>
+          </div>
+        </form>
+        <small
+          >Space plays or pauses · ← → step 100 ms · I / O set boundaries ·
+          Enter saves</small
+        >
+      </section>
+      <aside>
+        <div class="bar">
+          <h2>Review</h2>
+          <select id="filter" aria-label="Filter intervals">
+            <option>All</option>
+            <option>Pending</option>
+            <option>Overlaps</option>
+          </select>
+        </div>
+        <div id="stats"></div>
+        <button id="gap"></button>
+        <div id="rows"></div>
+        <div class="bar">
+          <button id="load">Import</button
+          ><input id="json" hidden type="file" accept=".json" /><button
+            id="project"
+          >
+            Save JSON</button
+          ><button id="csv">Export CSV</button
+          ><button id="vtt">Subtitles (.vtt)</button>
+        </div>
+        <small
+          >Video stays here. Notes autosave in this browser. Reopen the same
+          video to resume. Save JSON before clearing browser data.</small
+        >
+        <p><button id="clear">Forget notes</button></p>
+      </aside>
+    </div>
+    <footer>
+      <a href="https://github.com/Lumi010/frame-ledger">Source & guide ↗</a> ·
+      <a href="https://lumi010.github.io/">Muhammad Momin</a>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</html>
