@@ -67,3 +67,5 @@ footer { border-top:2px solid; }
   h3 { font-size:26px; }
   .print { font-size:16px; }
 }
+.monogram { display:grid; place-items:center; background:#244b41; color:#fff8dc; font:600 16px monospace; border-radius:10px; }
+main:has(#filters button:nth-child(2)[aria-pressed=true]) .feature { grid-column:span 3; }

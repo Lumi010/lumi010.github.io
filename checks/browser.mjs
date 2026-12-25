@@ -19,17 +19,18 @@ try {
     await page.goto(base);
     await page.waitForSelector("#projects article:visible");
 
-    assert.equal(await page.locator("article").count(), 22);
+    assert.equal(await page.locator("article").count(), 28);
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
     await page.getByRole("button", { name: "Games", exact: true }).click();
-    assert.equal(
-      await page.locator("article:visible a").getAttribute("href"),
-      "lab/neon/",
-    );
+    assert.equal(await page.locator("article:visible").count(), 3);
+    assert.equal(await page.locator('article:visible a[href="lab/neon/"]').count(), 1);
+    await page.getByRole("button", { name: "Etsy", exact: true }).click();
+    assert.equal(await page.locator("article:visible").count(), 2);
+    assert.equal(await page.locator('a[href="lab/gig/"]').count(), 0);
     await page.getByRole("button", { name: "Research", exact: true }).click();
     assert.equal(await page.locator("article:visible").count(), 4);
     await page.locator("#query").fill("cache");
@@ -51,7 +52,6 @@ try {
       "backup",
       "fit",
       "market",
-      "gig",
       "mic",
       "DeadlineDesk",
       "CaptureCheck",
@@ -150,7 +150,7 @@ try {
         await page.locator("form button").first().click();
         assert.ok(await page.locator("#status").textContent());
       }
-      if (path === "backup" || path === "gig")
+      if (path === "backup")
         assert.ok(await page.locator("strong").count());
       if (
         await page.evaluate(

@@ -12,8 +12,15 @@
 
 ## Projects
 
-| Demo | Experiment or tool | Repository |
+| Project | Experiment or tool | Repository |
 | --- | --- | --- |
+| [Print Pack](https://lumi010.github.io/print-pack/?sample=portrait) | I made this for my wall art shop. Drop in one master image, check the crops for different frame ratios and package the print files. | [Code](https://github.com/Lumi010/print-pack) |
+| [Product Brief](https://github.com/Lumi010/product-brief) | Should I sell one print or a set? I compare similar listings, fees and ad costs, then save my reasoning in a printable brief. | [Code](https://github.com/Lumi010/product-brief) |
+| [Minecraft Modding](https://lumi010.github.io/minecraft-modding-portfolio/) | Three Fabric mods and a Paper plugin. In Echo Relay, a replay of your last route helps you solve the next puzzle. | [Code](https://github.com/Lumi010/minecraft-modding-portfolio) |
+| [Pulse Arena](https://github.com/Lumi010/pulse-arena) | Play a turn-based duel and see which Q-value changes as the rival learns from each move. | [Code](https://github.com/Lumi010/pulse-arena) |
+| [As-of Docs](https://github.com/Lumi010/asof-docs) | Search a Git repository’s documentation at two points in time and see exactly when an instruction changed. | [Code](https://github.com/Lumi010/asof-docs) |
+| [SnapSpend Lite](https://github.com/Lumi010/snapspend-lite) | A Flutter semester project for tracking expenses, comparing spending by category and setting a monthly budget. | [Code](https://github.com/Lumi010/snapspend-lite) |
+| [CLI To-Do](https://github.com/Lumi010/cli-todo-app) | An early Python project where I learned to save tasks to disk, edit them and handle invalid input. | [Code](https://github.com/Lumi010/cli-todo-app) |
 | [Frame Ledger](https://lumi010.github.io/lab/frame/) | Label video intervals and audit coverage. | [Code](https://github.com/Lumi010/frame-ledger) |
 | [Tracefold](https://lumi010.github.io/lab/trace/) | Compare HAR recordings and set performance budgets. | [Code](https://github.com/Lumi010/tracefold) |
 | [Packet Check](https://lumi010.github.io/lab/packet/) | Review an application folder and export a ZIP. | [Code](https://github.com/Lumi010/packet-check) |
@@ -25,7 +32,6 @@
 | [Backup Clock](https://lumi010.github.io/lab/backup/) | Find out how long the lights and fans can stay on during a power cut. | [Code](https://github.com/Lumi010/backup-clock) |
 | [Cache Bench](https://lumi010.github.io/lab/cache/) | Replay the same requests with three cache policies and compare hit rates. | [Code](https://github.com/Lumi010/cache-bench) |
 | [Room Tone](https://lumi010.github.io/lab/mic/) | Test your microphone for background noise and clipping before recording. | [Code](https://github.com/Lumi010/room-tone) |
-| [Gig Gauge](https://lumi010.github.io/lab/gig/) | See what a recording gig pays per hour after setup, fees and rejected clips. | [Code](https://github.com/Lumi010/gig-gauge) |
 | [Upload Fit](https://lumi010.github.io/lab/fit/) | Shrink a photo to fit a form’s file limit without sending it to a server. | [Code](https://github.com/Lumi010/upload-fit) |
 | [Focus Check](https://lumi010.github.io/lab/focus/) | Compare two photos of a document for blur and uneven lighting. | [Code](https://github.com/Lumi010/focus-check) |
 | [Sheet Press](https://lumi010.github.io/lab/sheets/) | Fit more labels on a sheet of paper and save a print file. | [Code](https://github.com/Lumi010/sheet-press) |
