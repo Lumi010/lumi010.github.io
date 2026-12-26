@@ -1,6 +1,6 @@
 import { plotSessions } from "./chart.js";
 import { get, metrics, form, download } from "../ui.js";
-import { analyze } from "./model.js";
+import { analyze, describeDrop } from "./model.js";
 
 const example = `date,close,volume
 2026-01-05,100,240000
@@ -18,7 +18,8 @@ let displayedFile;
 const csvBlob = (text) => new Blob([text], { type: "text/csv" });
 
 function show(text, label) {
-  const { rows, start, end } = analyze(text);
+  const history = analyze(text);
+  const { rows, start, end } = history;
   plotSessions(rows, start, end);
   const first = rows[0];
   const last = rows.at(-1);
@@ -35,11 +36,41 @@ function show(text, label) {
   get("summary").textContent = start === end
     ? "Closing prices did not fall below an earlier high in this range."
     : `The largest drop went from ${peak.close.toFixed(2)} on ${peak.date} to ${trough.close.toFixed(2)} on ${trough.date}. Volume on the low day was ${trough.volume.toLocaleString("en-US")} shares.`;
+  renderComparison(describeDrop(history));
   get("save").onclick = () => download("sessions.csv", csvBlob(
     ["date,close,volume,drawdown_pct,trailing_mean",
       ...rows.map(({ date, close, volume, drawdown, average }) =>
         [date, close, volume, drawdown, average].join(","))].join("\n")
   ));
+}
+
+function renderComparison(drop) {
+  const list = get("comparison");
+  list.replaceChildren();
+  if (!drop) return;
+  const volume = drop.volumeRatio === null
+    ? "Earlier average was zero"
+    : `${drop.volumeRatio.toFixed(2)}× average of the previous ${drop.baselineSessions} sessions`;
+  const recovery = drop.recovery
+    ? `${drop.recovery.date} · ${drop.recovery.sessions} sessions after the low`
+    : `Peak not regained over the next ${drop.sessionsAfterLow} recorded sessions`;
+  const items = [
+    ["Peak to low", `${drop.sessionsToLow} trading sessions`],
+    ["Volume on the low day", volume],
+    ["First close back at the peak", recovery],
+    ["Latest close vs. that peak", drop.gapToPeak ? `${drop.gapToPeak.toFixed(2)}% below` : "At or above"],
+    ...drop.rebounds.map(({ sessions, change }) => [
+      `Change ${sessions} sessions after the low`,
+      change === null ? "Insufficient history" : `${change > 0 ? "+" : ""}${change.toFixed(2)}%`,
+    ]),
+  ];
+  for (const [label, value] of items) {
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const description = document.createElement("dd");
+    description.textContent = value;
+    list.append(term, description);
+  }
 }
 
 function loadExample() {

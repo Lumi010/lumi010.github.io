@@ -23,7 +23,11 @@
         <h2 id="dataset"></h2>
         <p id="range"></p>
         <div id="metrics" aria-live="polite"></div>
-        <p id="summary"></p>
+        <section class="analysis" aria-labelledby="analysis-title">
+          <h3 id="analysis-title">What happened around the biggest drop?</h3>
+          <p id="summary"></p>
+          <dl id="comparison"></dl>
+        </section>
         <p class="legend"><span>Closing price</span><span>Daily volume</span><span>Largest drop</span></p>
         <canvas width="960" height="400" aria-label="Daily closing prices and trading volume. Use the slider to inspect individual sessions."></canvas>
         <label for="session">Inspect a trading day</label>
@@ -32,8 +36,9 @@
         <button id="save">Export session metrics</button>
       </article>
       <details>
-        <summary>CSV format and manual entry</summary>
-        <p>Use one row per session with three comma-separated columns in this order: date (YYYY-MM-DD), close, volume. Use adjusted closing prices when comparing across stock splits. Files are read in your browser.</p>
+        <summary>Where to get data and how to import it</summary>
+        <p>Find the stock symbol and date range in <a href="https://dps.psx.com.pk/historical">PSX Historical Data</a>. Copy Date, Close, and Volume into Excel or Sheets, in that order. Keep one stock per file and save or download as CSV. You can also paste those three spreadsheet columns here.</p>
+        <p>Use one row per session with three comma- or tab-separated columns in this order: date (YYYY-MM-DD), close, volume. Use adjusted closing prices when comparing across stock splits. Files are read in your browser.</p>
         <button id="example" type="button">Download example CSV</button>
         <form id="settings">
           <label for="data">Paste date, close, volume</label>

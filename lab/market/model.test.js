@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyze } from "./model.js";
+import { analyze, describeDrop } from "./model.js";
 test("sessions ordered, duplicate dates rejected, drawdown relative to prior peak", () => {
   const csv = "2026-01-03,75,80\n2026-01-02,100,0\n2026-01-01,80,1";
   const result = analyze(csv);
@@ -10,4 +10,17 @@ test("sessions ordered, duplicate dates rejected, drawdown relative to prior pea
   );
   assert.throws(() => analyze(csv + "\n2026-01-01,1,1"));
   assert.throws(() => analyze(csv + "\n2026-02-30,1,1"));
+});
+
+test("pasted spreadsheet data compares low-day volume and tracks recovery", () => {
+  const history = analyze('Date\tClose\tVolume\n2026-01-01\t100\t1,000\n2026-01-02\t90\t3,000\n2026-01-05\t100\t800');
+  const drop = describeDrop(history);
+  assert.equal(drop.volumeRatio, 3);
+  assert.equal(drop.baselineSessions, 1);
+  assert.equal(drop.sessionsToLow, 1);
+  assert.deepEqual(drop.recovery, { date: "2026-01-05", sessions: 1 });
+  assert.equal(drop.gapToPeak, 0);
+  assert.equal(drop.rebounds[0].change, null);
+  assert.equal(describeDrop(analyze("2026-01-01,90,100\n2026-01-02,100,50")), null);
+  assert.equal(analyze('Date,Close,Volume\n2026-01-01,100,"1,000"\n2026-01-02,90,"3,000"').rows[1].volume, 3000);
 });

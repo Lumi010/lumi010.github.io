@@ -19,3 +19,8 @@ canvas { display: block; width: 100%; height: auto; background: #f9fbf8; border:
 textarea { width: 100%; background: white; color: inherit; }
 @media (max-width: 500px) { .actions { align-items: start; flex-direction: column; } }
 .actions button, #save, #example { width: auto; }
+.analysis { display: block; background: #f4f6ef; padding: 16px; margin: 1rem 0; border-radius: 8px; }
+.analysis h3 { margin: 0; font-size: 1rem; }
+.analysis dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 16px; row-gap: 7px; margin: 0; }
+.analysis dt { font-weight: 600; }
+.analysis dd { margin: 0; }

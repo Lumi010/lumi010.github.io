@@ -1,14 +1,16 @@
 export function analyze(text) {
   const lines = text.trim().split(/\r?\n/);
-  if (/^date,/i.test(lines[0])) lines.shift();
+  const separator = lines[0].includes("\t") ? "\t" : ",";
+  if (/^"?date"?\s*[,\t]/i.test(lines[0])) lines.shift();
   if (lines.length < 2 || lines.length > 20000)
     throw Error("Use 2–20,000 daily rows.");
   const rows = lines
     .map((line, i) => {
-      const fields = line.split(",").map((s) => s.trim());
+      const fields = line.split(separator === "\t" ? /\t/ : /,(?=(?:[^"]*"[^"]*")*[^"]*$)/)
+        .map((field) => field.trim().replace(/^"|"$/g, ""));
       const [date, price, amount] = fields;
       const close = Number(price),
-        volume = Number(amount);
+        volume = Number(amount?.replace(/(?<=\d),(?=\d{3}(?:,|$))/g, ""));
       if (
         fields.length !== 3 ||
         !/^\d{4}-\d\d-\d\d$/.test(date) ||
@@ -41,4 +43,26 @@ export function analyze(text) {
     row.average = rolling / Math.min(i + 1, 20);
   });
   return { rows, start, end };
+}
+
+export function describeDrop({ rows, start, end }) {
+  if (start === end) return null;
+  const preceding = rows.slice(Math.max(0, end - 20), end);
+  const averageVolume = preceding.reduce((sum, row) => sum + row.volume, 0) / preceding.length;
+  const recovery = rows.findIndex((row, index) => index > end && row.close >= rows[start].close);
+  return {
+    sessionsToLow: end - start,
+    baselineSessions: preceding.length,
+    averageVolume,
+    volumeRatio: averageVolume > 0 ? rows[end].volume / averageVolume : null,
+    recovery: recovery < 0 ? null : { date: rows[recovery].date, sessions: recovery - end },
+    sessionsAfterLow: rows.length - 1 - end,
+    gapToPeak: Math.max(0, 100 * (1 - rows.at(-1).close / rows[start].close)),
+    rebounds: [5, 20].map((sessions) => ({
+      sessions,
+      change: rows[end + sessions]
+        ? 100 * (rows[end + sessions].close / rows[end].close - 1)
+        : null,
+    })),
+  };
 }
