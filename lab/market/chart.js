@@ -162,8 +162,8 @@ export function plotSessions(rows, peak, low) {
       inspect(index);
     }
   };
-  canvas.onpointermove = (event) => {
-    if (!geometry || event.pointerType === "touch") return;
+  canvas.onclick = (event) => {
+    if (!geometry) return;
     const position = event.clientX - canvas.getBoundingClientRect().left;
     inspect(Math.max(first, Math.min(last, first + Math.round((position - geometry.left) / geometry.step))));
   };

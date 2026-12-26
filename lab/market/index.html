@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Session Lens · Muhammad Momin</title>
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="market.css" />
+    <link rel="stylesheet" href="market.css?v=2" />
     <link rel="icon" href="icon.svg" />
   </head>
   <body style="--accent:#116356">
@@ -34,7 +34,7 @@
         </div>
         <p class="legend"><span>Close</span><span>Moving average (up to 20 sessions)</span><span>Volume</span><span>Biggest drop</span></p>
         <div class="chart"><canvas role="img" aria-label="Closing price and trading volume. Use the slider to inspect a session."></canvas></div>
-        <label for="session">Move the slider to see that day’s close, change, and volume</label>
+        <label for="session">Click or tap the chart, or use the slider to inspect a day</label>
         <input type="range" min="0" id="session" />
         <output id="quote" for="session"></output>
         <details id="benchmark-settings">
@@ -75,6 +75,6 @@
         </form>
       </details>
     </main>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=2"></script>
   </body>
 </html>

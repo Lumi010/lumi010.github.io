@@ -1,4 +1,4 @@
-import { plotSessions } from "./chart.js";
+import { plotSessions } from "./chart.js?v=2";
 import { get, metrics, form, download } from "../ui.js";
 import { analyze, compareDrop, describeDrop, screenSessions } from "./model.js";
 

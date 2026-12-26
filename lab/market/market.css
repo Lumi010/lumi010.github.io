@@ -39,3 +39,4 @@ textarea { width: 100%; background: white; color: inherit; }
 .legend span:nth-child(2)::before { background: #6960a4; }
 .legend span:nth-child(3)::before { background: #8aadb8; }
 .legend span:nth-child(4)::before { background: #dfa25b; }
+.chart canvas { cursor: crosshair; }
