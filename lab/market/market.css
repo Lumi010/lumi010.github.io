@@ -24,3 +24,4 @@ textarea { width: 100%; background: white; color: inherit; }
 .analysis dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 16px; row-gap: 7px; margin: 0; }
 .analysis dt { font-weight: 600; }
 .analysis dd { margin: 0; }
+#relative:not(:empty) { border-top: 1px solid #c7d6c9; padding-top: 12px; margin-bottom: 0; } [hidden] { display: none !important; }

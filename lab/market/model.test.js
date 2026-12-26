@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyze, describeDrop } from "./model.js";
+import { analyze, compareDrop, describeDrop } from "./model.js";
 test("sessions ordered, duplicate dates rejected, drawdown relative to prior peak", () => {
   const csv = "2026-01-03,75,80\n2026-01-02,100,0\n2026-01-01,80,1";
   const result = analyze(csv);
@@ -23,4 +23,13 @@ test("pasted spreadsheet data compares low-day volume and tracks recovery", () =
   assert.equal(drop.rebounds[0].change, null);
   assert.equal(describeDrop(analyze("2026-01-01,90,100\n2026-01-02,100,50")), null);
   assert.equal(analyze('Date,Close,Volume\n2026-01-01,100,"1,000"\n2026-01-02,90,"3,000"').rows[1].volume, 3000);
+});
+
+test("benchmark compares exact event dates and reports a missing date", () => {
+  const stock = analyze("date,close,volume\n2026-01-05,100,1\n2026-01-06,85,2");
+  const benchmark = analyze("date,close\n2026-01-05,1000\n2026-01-06,970", { requireVolume: false });
+  const relative = compareDrop(stock, benchmark.rows);
+  assert.equal(relative.difference.toFixed(2), "-12.00");
+  assert.deepEqual(compareDrop(stock, benchmark.rows.slice(0, 1)), { missing: ["2026-01-06"] });
+  assert.throws(() => analyze("date,close\n2026-01-05,1000\n2026-01-06,970"));
 });

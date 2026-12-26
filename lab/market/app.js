@@ -1,6 +1,6 @@
 import { plotSessions } from "./chart.js";
 import { get, metrics, form, download } from "../ui.js";
-import { analyze, describeDrop } from "./model.js";
+import { analyze, compareDrop, describeDrop } from "./model.js";
 
 const example = `date,close,volume
 2026-01-05,100,240000
@@ -15,6 +15,57 @@ const example = `date,close,volume
 2026-01-16,103,280000`;
 
 let displayedFile;
+let stockHistory;
+let benchmark;
+let benchmarkRequest = 0;
+
+function renderBenchmark() {
+  const result = get("relative");
+  result.textContent = "";
+  if (!benchmark) return;
+  const comparison = compareDrop(stockHistory, benchmark);
+  if (!comparison) {
+    result.textContent = "This stock history has no peak-to-trough decline to compare.";
+    return;
+  }
+  if (comparison.missing) {
+    result.textContent = "Benchmark comparison requires closing prices on " + comparison.missing.join(" and ") + ".";
+    return;
+  }
+  const { peak, low, stockChange, benchmarkChange, difference } = comparison;
+  const percent = (value) => (value > 0 ? "+" : "") + value.toFixed(2) + "%";
+  const spread = Math.abs(difference).toFixed(2);
+  const relative = spread === "0.00"
+    ? "Both moved by the same percentage."
+    : `The stock ${difference < 0 ? "underperformed" : "outperformed"} the benchmark by ${spread} percentage points.`;
+  result.textContent = `From ${peak} to ${low}, the stock changed ${percent(stockChange)} and the benchmark changed ${percent(benchmarkChange)}. ${relative}`;
+}
+
+get("benchmark").onchange = async (event) => {
+  const [file] = event.target.files;
+  event.target.value = "";
+  if (!file) return;
+  const request = ++benchmarkRequest;
+  try {
+    if (file.size > 4000000) throw Error("Use a CSV smaller than 4 MB.");
+    const parsed = analyze(await file.text(), { requireVolume: false });
+    if (request !== benchmarkRequest) return;
+    benchmark = parsed.rows;
+    get("benchmark-status").textContent = "Comparing with " + file.name;
+    get("remove-benchmark").hidden = false;
+    renderBenchmark();
+  } catch (error) {
+    if (request !== benchmarkRequest) return;
+    get("benchmark-status").textContent = error.message + (benchmark ? " The previous benchmark is still loaded." : "");
+  }
+};
+get("remove-benchmark").onclick = () => {
+  benchmarkRequest++;
+  benchmark = undefined;
+  get("benchmark-status").textContent = "";
+  get("remove-benchmark").hidden = true;
+  renderBenchmark();
+};
 const csvBlob = (text) => new Blob([text], { type: "text/csv" });
 
 function show(text, label) {
@@ -26,6 +77,7 @@ function show(text, label) {
   const peak = rows[start];
   const trough = rows[end];
   displayedFile = label;
+  stockHistory = history;
   get("dataset").textContent = label;
   get("range").textContent = first.date + " to " + last.date + " · " + rows.length + " trading sessions";
   metrics({
@@ -37,6 +89,7 @@ function show(text, label) {
     ? "Closing prices did not fall below an earlier high in this range."
     : `The largest drop went from ${peak.close.toFixed(2)} on ${peak.date} to ${trough.close.toFixed(2)} on ${trough.date}. Volume on the low day was ${trough.volume.toLocaleString("en-US")} shares.`;
   renderComparison(describeDrop(history));
+  renderBenchmark();
   get("save").onclick = () => download("sessions.csv", csvBlob(
     ["date,close,volume,drawdown_pct,trailing_mean",
       ...rows.map(({ date, close, volume, drawdown, average }) =>
