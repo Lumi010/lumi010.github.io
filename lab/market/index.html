@@ -19,29 +19,38 @@
         <button id="reset" type="button">Load example</button>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
-      <details id="benchmark-settings">
-        <summary>Compare with a market benchmark</summary>
-        <p>Upload daily closes for a benchmark such as KSE-100. Use the same dates as your stock file. The benchmark CSV can use just date and close, or include volume as a third column.</p>
-        <label for="benchmark">Benchmark CSV</label>
-        <input id="benchmark" type="file" accept=".csv,text/csv" />
-        <button id="remove-benchmark" type="button" hidden>Clear benchmark</button>
-        <p id="benchmark-status" role="status"></p>
-      </details>
       <article class="report">
         <h2 id="dataset"></h2>
         <p id="range"></p>
         <div id="metrics" aria-live="polite"></div>
+        <div class="chart-tools">
+          <label for="chart-range">Chart range</label>
+          <select id="chart-range">
+            <option value="60">Last 60 sessions</option>
+            <option value="20">Last 20 sessions</option>
+            <option value="all">All sessions</option>
+          </select>
+          <button type="button" id="show-drop">Show biggest drop</button>
+        </div>
+        <p class="legend"><span>Close</span><span>Moving average (up to 20 sessions)</span><span>Volume</span><span>Biggest drop</span></p>
+        <div class="chart"><canvas role="img" aria-label="Closing price and trading volume. Use the slider to inspect a session."></canvas></div>
+        <label for="session">Move the slider to see that day’s close, change, and volume</label>
+        <input type="range" min="0" id="session" />
+        <output id="quote" for="session"></output>
+        <details id="benchmark-settings">
+          <summary>Compare with a market benchmark</summary>
+          <p>Upload daily closes for a benchmark such as KSE-100. Use the same dates as your stock file. The benchmark CSV can use just date and close, or include volume as a third column.</p>
+          <label for="benchmark">Benchmark CSV</label>
+          <input id="benchmark" type="file" accept=".csv,text/csv" />
+          <button id="remove-benchmark" type="button" hidden>Clear benchmark</button>
+          <p id="benchmark-status" role="status"></p>
+        </details>
         <section class="analysis" aria-labelledby="analysis-title">
           <h3 id="analysis-title">What happened around the biggest drop?</h3>
           <p id="summary"></p>
           <dl id="comparison"></dl>
           <p id="relative" aria-live="polite"></p>
         </section>
-        <p class="legend"><span>Closing price</span><span>Daily volume</span><span>Largest drop</span></p>
-        <canvas width="960" height="400" aria-label="Daily closing prices and trading volume. Use the slider to inspect individual sessions."></canvas>
-        <label for="session">Inspect a trading day</label>
-        <input type="range" min="0" id="session" />
-        <output id="quote" for="session"></output>
         <button id="save">Export session metrics</button>
         <section class="analysis" aria-labelledby="screen-title">
           <h3 id="screen-title">Unusual trading sessions</h3>

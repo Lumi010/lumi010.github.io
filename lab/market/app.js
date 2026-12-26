@@ -143,7 +143,8 @@ function renderScreen() {
       const slider = get("session");
       slider.value = match.index;
       slider.dispatchEvent(new Event("input"));
-      slider.focus();
+      get("quote").scrollIntoView({ block: "center" });
+      slider.focus({ preventScroll: true });
     };
     row.insertCell().append(button);
     row.insertCell().textContent = (match.move > 0 ? "+" : "") + match.move.toFixed(2) + "%";

@@ -31,3 +31,11 @@ textarea { width: 100%; background: white; color: inherit; }
 .session-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .session-table th, .session-table td { text-align: left; padding: .3rem; border-bottom: 1px solid #dce6dd; }
 .session-table button { background: transparent; color: #116356; width: auto; min-width: max-content; padding: 4px; margin: 0; text-decoration: underline; }
+.chart { background: #fff; outline: 1px solid #dce6dd; border-radius: 8px; padding: 8px 0 0; }
+.chart canvas { width: 100%; height: clamp(270px, 39vw, 380px); background: transparent; border: 0; }
+.chart-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.chart-tools select, .chart-tools button { width: auto; margin: 0; }
+.chart-tools button { padding: 9px 12px; }
+.legend span:nth-child(2)::before { background: #6960a4; }
+.legend span:nth-child(3)::before { background: #8aadb8; }
+.legend span:nth-child(4)::before { background: #dfa25b; }
