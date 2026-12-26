@@ -146,7 +146,7 @@ try {
       }
       if (path === "market") {
         await page.locator("#session").press("Home");
-        assert.match(await page.textContent("#quote"), /2026-01-05/);
+        assert.match(await page.textContent("#quote"), /2025-12-08/);
         await page.locator("#upload").setInputFiles({
           name: "prices.csv", mimeType: "text/csv",
           buffer: Buffer.from("date,close,volume\n2026-02-02,100,9000\n2026-02-03,95,17000"),

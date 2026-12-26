@@ -43,6 +43,16 @@
         <input type="range" min="0" id="session" />
         <output id="quote" for="session"></output>
         <button id="save">Export session metrics</button>
+        <section class="analysis" aria-labelledby="screen-title">
+          <h3 id="screen-title">Unusual trading sessions</h3>
+          <p>Review the latest 30 sessions. A row appears when the closing price move and trading volume both meet your thresholds.</p>
+          <div class="screen-controls">
+            <label>Minimum price move (%) <input id="screen-move" type="number" step="0.1" min="0.1" value="3" required /></label>
+            <label>Minimum volume vs. prior 20 sessions (×) <input id="screen-volume" type="number" step="0.1" min="1" value="2" required /></label>
+          </div>
+          <p id="screen-status" role="status"></p>
+          <div class="session-table" id="screen-results"></div>
+        </section>
       </article>
       <details>
         <summary>Where to get data and how to import it</summary>

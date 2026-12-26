@@ -80,3 +80,22 @@ export function compareDrop(history, benchmarkRows) {
   const benchmarkChange = 100 * (last / first - 1);
   return { peak: peak.date, low: low.date, stockChange, benchmarkChange, difference: stockChange - benchmarkChange };
 }
+
+export function screenSessions(rows, { minimumMove, minimumVolume }) {
+  const matches = [];
+  const first = Math.max(20, rows.length - 30);
+  let assessed = 0;
+  for (let index = first; index < rows.length; index++) {
+    const row = rows[index];
+    const baseline = rows.slice(index - 20, index);
+    const averageVolume = baseline.reduce((total, session) => total + session.volume, 0) / 20;
+    if (averageVolume === 0) continue;
+    assessed++;
+    const move = 100 * (row.close - rows[index - 1].close) / rows[index - 1].close;
+    const relativeVolume = row.volume / averageVolume;
+    if (Math.abs(move) >= minimumMove && relativeVolume >= minimumVolume) {
+      matches.push({ index, date: row.date, move, relativeVolume });
+    }
+  }
+  return { assessed, matches: matches.reverse() };
+}

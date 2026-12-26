@@ -1,8 +1,15 @@
 import { plotSessions } from "./chart.js";
 import { get, metrics, form, download } from "../ui.js";
-import { analyze, compareDrop, describeDrop } from "./model.js";
+import { analyze, compareDrop, describeDrop, screenSessions } from "./model.js";
+
+const earlierSessions = Array.from({ length: 28 }, (_, index) => {
+  const date = new Date(Date.UTC(2025, 11, 8 + index));
+  if (date.getUTCDay() === 0 || date.getUTCDay() === 6) return null;
+  return `${date.toISOString().slice(0, 10)},${96 + index % 5},240000`;
+}).filter(Boolean).join("\n");
 
 const example = `date,close,volume
+${earlierSessions}
 2026-01-05,100,240000
 2026-01-06,104,270000
 2026-01-07,108,285000
@@ -89,6 +96,7 @@ function show(text, label) {
     ? "Closing prices did not fall below an earlier high in this range."
     : `The largest drop went from ${peak.close.toFixed(2)} on ${peak.date} to ${trough.close.toFixed(2)} on ${trough.date}. Volume on the low day was ${trough.volume.toLocaleString("en-US")} shares.`;
   renderComparison(describeDrop(history));
+  renderScreen();
   renderBenchmark();
   get("save").onclick = () => download("sessions.csv", csvBlob(
     ["date,close,volume,drawdown_pct,trailing_mean",
@@ -96,6 +104,55 @@ function show(text, label) {
         [date, close, volume, drawdown, average].join(","))].join("\n")
   ));
 }
+
+function renderScreen() {
+  const results = get("screen-results");
+  const status = get("screen-status");
+  const move = get("screen-move");
+  const volume = get("screen-volume");
+  results.replaceChildren();
+  if (!move.validity.valid || !volume.validity.valid) {
+    status.textContent = "Enter a price move of at least 0.1% and a volume multiple of at least 1.";
+    return;
+  }
+  const { assessed, matches } = screenSessions(stockHistory.rows, {
+    minimumMove: move.valueAsNumber,
+    minimumVolume: volume.valueAsNumber,
+  });
+  if (stockHistory.rows.length < 21) {
+    status.textContent = "Upload at least 21 trading sessions to calculate the baseline.";
+    return;
+  }
+  status.textContent = `${matches.length} matches across ${assessed} sessions with a usable volume baseline.`;
+  if (!matches.length) return;
+  const table = document.createElement("table");
+  const header = table.createTHead().insertRow();
+  for (const label of ["Session", "Price move", "Volume vs. average"]) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const match of matches) {
+    const row = body.insertRow();
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = match.date;
+    button.onclick = () => {
+      const slider = get("session");
+      slider.value = match.index;
+      slider.dispatchEvent(new Event("input"));
+      slider.focus();
+    };
+    row.insertCell().append(button);
+    row.insertCell().textContent = (match.move > 0 ? "+" : "") + match.move.toFixed(2) + "%";
+    row.insertCell().textContent = match.relativeVolume.toFixed(2) + "×";
+  }
+  results.append(table);
+}
+get("screen-move").oninput = renderScreen;
+get("screen-volume").oninput = renderScreen;
 
 function renderComparison(drop) {
   const list = get("comparison");
