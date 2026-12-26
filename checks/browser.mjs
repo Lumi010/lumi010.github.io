@@ -146,7 +146,14 @@ try {
       }
       if (path === "market") {
         await page.locator("#session").press("Home");
-        assert.match(await page.textContent("#quote"), /2026-01-01/);
+        assert.match(await page.textContent("#quote"), /2026-01-05/);
+        await page.locator("#upload").setInputFiles({
+          name: "prices.csv", mimeType: "text/csv",
+          buffer: Buffer.from("date,close,volume\n2026-02-02,100,9000\n2026-02-03,95,17000"),
+        });
+        await page.getByRole("heading", { name: "prices.csv" }).waitFor();
+        assert.match(await page.textContent("#summary"), /17,000/);
+        await page.locator("details summary").click();
         await page.locator("#data").fill("bad");
         await page.locator("form button").first().click();
         assert.ok(await page.locator("#status").textContent());

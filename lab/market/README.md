@@ -2,7 +2,7 @@
 
 [Open the demo](https://lumi010.github.io/lab/market/) · [Portfolio](https://lumi010.github.io/)
 
-Load daily stock prices and check trading volume during the biggest drop. Explore PSX closing prices, volume and drawdowns. Use the arrow keys on the session slider to inspect each date. The sample is synthetic.
+Upload a daily price CSV and inspect closing prices, volume and the largest drawdown. Explore PSX closing prices, volume and drawdowns. Use the arrow keys on the session slider to inspect each date. The fictional sample demonstrates a drop from 108 to 90. Upload your own CSV to explore actual sessions. Session Lens does not fetch live quotes.
 
 ![Session Lens in the browser](demo.jpg)
 

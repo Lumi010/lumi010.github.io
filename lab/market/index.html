@@ -5,59 +5,42 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Session Lens · Muhammad Momin</title>
     <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="market.css" />
     <link rel="icon" href="icon.svg" />
   </head>
   <body style="--accent:#116356">
     <main>
-      <nav>
-        <a href="../../">← Muhammad Momin</a
-        ><a
-          href="https://github.com/Lumi010/session-lens"
-          >Source code ↗</a
-        >
-      </nav>
+      <nav><a href="../../">← Portfolio</a><a href="https://github.com/Lumi010/session-lens">Source code ↗</a></nav>
       <h1><img src="icon.svg" alt="" />Session Lens</h1>
-      <p>
-        Explore price swings, drawdowns and volume in your own PSX daily
-        history. Paste a CSV with one row per trading day.
-      </p>
-      <section>
+      <p>Upload daily stock prices to see where the biggest drop happened and how trading volume changed.</p>
+      <div class="actions">
+        <label for="upload" class="upload">Stock history CSV</label>
+        <input id="upload" type="file" accept=".csv,text/csv" />
+        <button id="reset" type="button">Load example</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <article class="report">
+        <h2 id="dataset"></h2>
+        <p id="range"></p>
+        <div id="metrics" aria-live="polite"></div>
+        <p id="summary"></p>
+        <p class="legend"><span>Closing price</span><span>Daily volume</span><span>Largest drop</span></p>
+        <canvas width="960" height="400" aria-label="Daily closing prices and trading volume. Use the slider to inspect individual sessions."></canvas>
+        <label for="session">Inspect a trading day</label>
+        <input type="range" min="0" id="session" />
+        <output id="quote" for="session"></output>
+        <button id="save">Export session metrics</button>
+      </article>
+      <details>
+        <summary>CSV format and manual entry</summary>
+        <p>Use one row per session with three comma-separated columns in this order: date (YYYY-MM-DD), close, volume. Use adjusted closing prices when comparing across stock splits. Files are read in your browser.</p>
+        <button id="example" type="button">Download example CSV</button>
         <form id="settings">
-          <label
-            >Date, close, volume<textarea
-              id="data"
-              required
-              rows="10"
-              spellcheck="false"
-            ></textarea></label
-          ><button>Analyze sessions</button
-          ><button id="reset" type="button">Use synthetic data</button>
-          <p id="status" role="alert"></p>
+          <label for="data">Paste date, close, volume</label>
+          <textarea id="data" rows="6" spellcheck="false" placeholder="date,close,volume"></textarea>
+          <button>Analyze pasted data</button>
         </form>
-        <article>
-          <div id="metrics" aria-live="polite"></div>
-          <h2 id="range"></h2>
-          <canvas
-            width="960"
-            height="440"
-            aria-label="Closing prices and volume by session"
-          ></canvas>
-          <input type="range" min="0" id="session" aria-label="Trading session" />
-          <output id="quote" for="session"></output>
-          <p id="summary"></p>
-          <button id="save">Export session metrics</button>
-          <details>
-            <summary>How it works</summary>
-            <p>
-              Green traces closing prices. The amber band marks the largest
-              peak-to-trough decline. Blue columns are session volume. A
-              trailing mean includes up to 20 sessions. No network requests are
-              needed. Use adjusted closes for comparability across splits. No
-              dividends, costs or missing sessions are inferred.
-            </p>
-          </details>
-        </article>
-      </section>
+      </details>
     </main>
     <script type="module" src="app.js"></script>
   </body>

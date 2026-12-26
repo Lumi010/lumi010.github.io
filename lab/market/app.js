@@ -1,66 +1,74 @@
 import { plotSessions } from "./chart.js";
 import { get, metrics, form, download } from "../ui.js";
 import { analyze } from "./model.js";
-const run = form(() => {
-  const { rows, start, end } = analyze(get("data").value);
+
+const example = `date,close,volume
+2026-01-05,100,240000
+2026-01-06,104,270000
+2026-01-07,108,285000
+2026-01-08,105,280000
+2026-01-09,97,520000
+2026-01-12,90,610000
+2026-01-13,94,410000
+2026-01-14,96,335000
+2026-01-15,101,310000
+2026-01-16,103,280000`;
+
+let displayedFile;
+const csvBlob = (text) => new Blob([text], { type: "text/csv" });
+
+function show(text, label) {
+  const { rows, start, end } = analyze(text);
   plotSessions(rows, start, end);
+  const first = rows[0];
   const last = rows.at(-1);
+  const peak = rows[start];
+  const trough = rows[end];
+  displayedFile = label;
+  get("dataset").textContent = label;
+  get("range").textContent = first.date + " to " + last.date + " · " + rows.length + " trading sessions";
   metrics({
-    "Price change": (100 * (last.close / rows[0].close - 1)).toFixed(2) + "%",
-    "Max drawdown": rows[end].drawdown.toFixed(2) + "%",
-    "Trailing mean": last.average.toFixed(2),
+    "Closing price change": (100 * (last.close / first.close - 1)).toFixed(2) + "%",
+    "Largest peak-to-trough drop": trough.drawdown.toFixed(2) + "%",
+    "Latest close": last.close.toFixed(2),
   });
-  get("range").textContent = rows[0].date + " — " + last.date;
-  get("summary").textContent =
-    (get("data").value === sample ? "Synthetic example. " : "") +
-    (start === end
-      ? "No decline."
-      : "Largest decline from " +
-        rows[start].date +
-        " (" +
-        rows[start].close +
-        ") to " +
-        rows[end].date +
-        " (" +
-        rows[end].close +
-        ").");
-  get("save").disabled = false;
-  get("save").onclick = () =>
-    download(
-      "sessions.csv",
-      new Blob([
-        [
-          "date,close,volume,drawdown_pct,trailing_mean",
-          ...rows.map((r) => Object.values(r).join(",")),
-        ].join("\n"),
-      ]),
-    );
-});
-const sample =
-  "date,close,volume\n" +
-  Array.from({ length: 90 }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i)))
-    .filter((d) => d.getUTCDay() % 6)
-    .map((d, i) =>
-      [
-        d.toISOString().slice(0, 10),
-        (
-          120 +
-          i * 0.5 +
-          Math.sin(i / 4) * 7 +
-          2 * Math.sin(i * 2) -
-          25 * Math.exp(-((i - 42) ** 2) / 38)
-        ).toFixed(2),
-        Math.round(250000 + 130000 * Math.cos(i * 1.7)),
-      ].join(","),
-    )
-    .join("\n");
-function reset() {
-  get("data").value = sample;
-  run();
+  get("summary").textContent = start === end
+    ? "Closing prices did not fall below an earlier high in this range."
+    : `The largest drop went from ${peak.close.toFixed(2)} on ${peak.date} to ${trough.close.toFixed(2)} on ${trough.date}. Volume on the low day was ${trough.volume.toLocaleString("en-US")} shares.`;
+  get("save").onclick = () => download("sessions.csv", csvBlob(
+    ["date,close,volume,drawdown_pct,trailing_mean",
+      ...rows.map(({ date, close, volume, drawdown, average }) =>
+        [date, close, volume, drawdown, average].join(","))].join("\n")
+  ));
 }
-get("data").oninput = () => {
-  get("save").disabled = true;
-  get("summary").textContent = "Results show the last valid run.";
+
+function loadExample() {
+  get("status").textContent = "";
+  show(example, "Example data · Fictional stock");
+}
+
+let uploadRequest = 0;
+get("reset").onclick = () => { uploadRequest++; loadExample(); };
+get("example").onclick = () => download("fictional-stock-example.csv", csvBlob(example));
+get("upload").onchange = async (event) => {
+  const [file] = event.target.files;
+  event.target.value = "";
+  if (!file) return;
+  const request = ++uploadRequest;
+  get("status").textContent = "Reading CSV…";
+  try {
+    if (file.size > 4000000) throw Error("Use a CSV smaller than 4 MB.");
+    const text = await file.text();
+    if (request !== uploadRequest) return;
+    show(text, file.name);
+    get("status").textContent = "CSV loaded.";
+  } catch (error) {
+    if (request === uploadRequest)
+      get("status").textContent = error.message + " Still showing " + displayedFile + ".";
+  }
 };
-get("reset").onclick = reset;
-reset();
+form(() => {
+  uploadRequest++;
+  show(get("data").value, "Pasted CSV");
+});
+loadExample();
